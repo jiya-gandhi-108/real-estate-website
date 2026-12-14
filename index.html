@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AARNA Estates</title>
-<meta name="claude:search" content="A multi-page luxury real estate website for a sample agency selling homes in India, Dubai, London and Bali. Visitors search in plain language from the menu bar, browse flats, villas, bungalows and penthouses in scroll-driven carousels, take 3D walkthroughs and follow construction progress. Warm beige and chocolate-brown look with full-bleed property photography and soft rounded corners.">
+<meta name="claude:search" content="A multi-page luxury real estate website for a sample agency selling homes in India, Dubai, London and Bali. Visitors search in plain language from the menu bar, browse flats, villas, bungalows and penthouses in scroll-driven carousels, look around every room in a photo gallery and follow construction progress. Warm beige and chocolate-brown look with full-bleed property photography and soft rounded corners.">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -45,15 +45,15 @@
 <style>
 .arc{position:relative;height:720vh}
 .arc .pin{position:sticky;top:0;height:100svh;overflow:hidden}
-.arc .txt{position:absolute;z-index:3;left:max(20px,calc((100vw - 1320px)/2));top:50%;transform:translateY(-50%);width:min(460px,40vw)}
+.arc .txt{position:absolute;z-index:3;left:max(20px,calc((100vw - 1320px)/2));top:50%;transform:translateY(-50%);width:min(440px,34vw)}
 .arc .txt h2{font-size:clamp(34px,4vw,58px);margin-bottom:28px}
 .arc .info{transition:opacity .45s,transform .45s var(--ease)}
 .arc .info.out{opacity:0;transform:translateY(16px)}
 .arc .info h3{font-size:clamp(28px,2.6vw,38px)}
 .arc .info .loc{color:var(--mute);font-size:15px;margin:6px 0 14px}
 .arc .info p{color:#5d4a3d;font-size:15.5px}
-.arc .info .pr{font-family:var(--serif);font-size:34px;color:var(--choc);margin:16px 0 8px;font-weight:600}
-.arc .ck{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:14.5px;color:#5d4a3d;margin-bottom:24px}
+.arc .info .pr{font-family:var(--serif);font-size:36px;color:var(--choc);margin:0 0 20px;font-weight:600;line-height:1}
+.arc .ck{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:14.5px;color:#5d4a3d;margin:18px 0 16px}
 .arc .ck span::before{content:'✓';color:var(--car);font-weight:600;margin-right:8px}
 .arc .img{position:absolute;left:0;top:0;border-radius:22px;overflow:hidden;will-change:transform,opacity;box-shadow:0 26px 60px rgba(74,44,30,.22);text-decoration:none;background:var(--sand)}
 .arc .img img{width:100%;height:100%;object-fit:cover}
@@ -115,19 +115,22 @@
 .zoom .dot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.4);z-index:3;opacity:0;transition:opacity .5s}
 .zoom .dot::after{content:'';position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(255,255,255,.8);animation:pulse 2.2s infinite}
 @keyframes pulse{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}
-.zoom .co{position:absolute;z-index:4;width:250px;padding:10px;border-radius:18px;background:rgba(43,26,18,.42);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.3);color:#fff;opacity:0;transform:translateY(18px) scale(.96);transition:opacity .6s var(--ease),transform .6s var(--ease);box-shadow:0 20px 50px rgba(43,26,18,.25)}
+.zoom .co{position:absolute;z-index:4;width:250px;padding:10px;border-radius:18px;background:rgba(43,26,18,.42);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.3);color:#fff;opacity:0;transform:translateY(22px) rotate(var(--r,0deg)) scale(.94);transition:opacity .7s var(--ease),transform .7s var(--ease);box-shadow:0 20px 50px rgba(43,26,18,.25)}
 .zoom .co.on,.zoom .dot.on{opacity:1}
-.zoom .co.on{transform:none}
-.zoom .co img{width:100%;height:100px;object-fit:cover;border-radius:12px}
+.zoom .co.on{transform:rotate(var(--r,0deg))}
+.zoom .co{width:230px}
+.zoom .co img{width:100%;height:92px;object-fit:cover;border-radius:12px}
 .zoom .co b{display:block;margin:10px 4px 2px;font-size:15.5px;font-weight:500}
 .zoom .co span{display:block;margin:0 4px 4px;font-size:13.5px;line-height:1.45;color:#f6eadb}
 .zoom .end{position:absolute;z-index:5;left:50%;bottom:5svh;transform:translate(-50%,20px);opacity:0;transition:.6s var(--ease);display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:92vw}
 .zoom .end.on{opacity:1;transform:translate(-50%,0)}
-.zoom .lbl{position:absolute;z-index:4;color:#fff;opacity:0;transition:opacity .6s;text-shadow:0 2px 20px rgba(0,0,0,.4)}
-.zoom .lbl.on{opacity:1}
-.zoom .lbl h3{font-size:clamp(28px,3vw,46px);color:#fff}
-.zoom .lbl span{font-size:14px}
-@media(max-width:700px){.zoom .co{width:220px}.zoom .co img{height:80px}}
+.zoom .lbl{position:absolute;z-index:4;left:0;right:0;bottom:calc(5svh + 78px);text-align:center;color:#fff;opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease);text-shadow:0 0 1px #2b1a12,0 0 2px #2b1a12,0 2px 6px rgba(43,26,18,.85),0 4px 30px rgba(43,26,18,.7);pointer-events:none}
+.zoom .lbl::before{content:'';position:absolute;left:50%;top:50%;width:min(760px,96vw);height:240%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(43,26,18,.45),transparent);z-index:-1}
+.zoom .lbl.on{opacity:1;transform:none}
+.zoom .lbl h3{font-size:clamp(34px,4vw,60px);color:#fff;-webkit-text-stroke:.6px rgba(43,26,18,.55);paint-order:stroke fill}
+.zoom .lbl span{font-size:15px;font-weight:500;letter-spacing:.02em}
+@media(max-height:820px) and (min-width:701px){.zoom .co img{height:66px}.zoom .co span{font-size:12.5px}}
+@media(max-width:700px){.zoom .co{width:220px}.zoom .co img{height:80px}.zoom .lbl{bottom:calc(5svh + 128px)}.zoom .lbl h3{font-size:30px}}
 </style>
 <section class="zoom" id="zoom">
   <div class="pin">
@@ -180,7 +183,7 @@
 </style>
 <section class="tease" id="tease">
   <img src="img/palm-4.jpg" alt="" data-par=".18">
-  <div class="tin"><h2 data-split>Walk through it <em>before you fly in</em></h2><p class="reveal">Drag around 360° walkthroughs of our homes, or follow construction stage by stage — made for buyers who live abroad.</p><a class="btn light arrow reveal" href="tours.html">Open 3D tours</a></div>
+  <div class="tin"><h2 data-split>Walk through it <em>before you fly in</em></h2><p class="reveal">Look around every room in our photo gallery, or follow construction stage by stage — made for buyers who live abroad.</p><a class="btn light arrow reveal" href="gallery.html">Open the gallery</a></div>
 </section>
 
 <style>
@@ -206,7 +209,7 @@
       <div class="pts reveal">
         <div class="pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Registration on every listing</b><p>RERA numbers in India, DLD permits in Dubai, title references in London — shown, not hidden.</p></div></div>
         <div class="pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg><div><b>Title and approvals checked</b><p>Legal partners review title, approvals and encumbrances before a home goes live.</p></div></div>
-        <div class="pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><div><b>See it properly from abroad</b><p>3D walkthroughs, construction updates and live video viewings for NRI buyers.</p></div></div>
+        <div class="pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><div><b>See it properly from abroad</b><p>Room-by-room photo galleries, construction updates and live video viewings for NRI buyers.</p></div></div>
         <div class="pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div><b>One advisor, start to keys</b><p>Viewings, negotiation, home loans and registration — handled by one person.</p></div></div>
       </div>
       <a class="btn arrow" style="margin-top:34px" href="contact.html">Speak to an advisor</a>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3D tours · AARNA Estates</title>
-<meta name="claude:search" content="3D tours page of a sample real estate agency: choose one of four homes, then drag to look around a 360-degree photo walkthrough of its rooms, or switch to a construction timeline that shows each building stage. Warm beige and chocolate-brown look.">
+<title>Gallery · AARNA Estates</title>
+<meta name="claude:search" content="Gallery page of a sample real estate agency: choose one of four homes, then drag to look around a room-by-room photo view, or switch to a construction timeline that shows each building stage. Warm beige and chocolate-brown look.">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body data-solid="1">
@@ -73,22 +73,22 @@
 @media(max-width:980px){.th{grid-template-columns:1fr}.pick{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:1fr}.live{grid-template-columns:1fr}.node span{display:none}.view{height:60svh}}
 </style>
 <div class="wrap">
-  <div class="th"><h1 data-split>Walk through it <em>before you fly in</em></h1><p class="lead reveal">Choose a home, then drag to look around. Switch to construction to see exactly where an under-construction project stands today.</p></div>
+  <div class="th"><h1 data-split>Walk through it <em>before you fly in</em></h1><p class="lead reveal">Choose a home, then drag to look around its rooms. Switch to construction to see exactly where an under-construction project stands today.</p></div>
   <div class="pick" id="pick" role="tablist"></div>
   <div class="stage">
     <div class="view" id="view">
-      <div class="ui"><button id="m3d" aria-pressed="true">360° walkthrough</button><button id="mb" aria-pressed="false">Construction</button></div>
+      <div class="ui"><button id="m3d" aria-pressed="true">Room view</button><button id="mb" aria-pressed="false">Construction</button></div>
       <div class="zm"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
       <div class="hint" id="hint"><span><i></i>Drag to look around</span></div>
       <div class="room" id="room"></div>
-      <div class="load" id="load">Preparing the walkthrough…</div>
+      <div class="load" id="load">Preparing the gallery…</div>
       <div class="build" id="build"><div class="ph" id="bph"></div>
         <div class="cap"><h3 id="bt"></h3><small id="bd"></small></div>
         <div class="rail"><div class="nodes" id="nodes"></div><label class="sr" for="br">Construction timeline</label><input type="range" id="br" min="0" max="400" value="0"></div></div>
     </div>
     <aside class="side" id="side"></aside>
   </div>
-  <p class="sample">Walkthroughs are built from each listing’s own photos; construction photos are representative of each stage.</p>
+  <p class="sample">Room views are built from each listing’s own photos; construction photos are representative of each stage.</p>
 </div>
 <section class="more"><div class="wrap live">
   <div class="reveal"><img src="img/dhe-2.jpg" alt="" loading="lazy"><span><h3>Live video viewing</h3><p>Your advisor walks the home with you on a video call — open cupboards, test taps, check the view at sunset.</p><a class="btn light arrow" href="contact.html">Book a video viewing</a></span></div>
@@ -102,7 +102,7 @@
 {
 const $ = s => document.querySelector(s);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-A.header('3D tours'); A.footer();
+A.header('Gallery'); A.footer();
 let tour = 0, mode = '3d', V = null;
 $('#pick').innerHTML = TOURS.map((t, i) => { const p = A.byId(t.id); return `<button class="pk" role="tab" aria-selected="${!i}" data-t="${i}"><img src="${A.img(p.imgs[0])}" alt=""><span><b>${A.esc(p.name)}</b><small>${A.esc(p.city)} · ${p.status === 'Under construction' ? 'Under construction' : 'Ready to move'}</small></span></button>`; }).join('');
 $('#pick').onclick = e => { const b = e.target.closest('[data-t]'); if (b) pick(+b.dataset.t); };
@@ -142,7 +142,7 @@ side();
 document.addEventListener('curchange', side);
 
 function init() {
-  if (!window.THREE) { $('#load').textContent = 'The 3D viewer could not load — the construction view still works.'; return null; }
+  if (!window.THREE) { $('#load').textContent = 'The gallery view could not load — the construction view still works.'; return null; }
   const view = $('#view'), R = 10;
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));

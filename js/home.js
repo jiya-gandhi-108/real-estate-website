@@ -38,8 +38,8 @@ function arcInfo(i) {
   el.classList.add('out');
   setTimeout(() => {
     el.innerHTML = `<h3>${A.esc(p.name)}</h3><div class="loc">${A.esc(p.locality)}, ${A.esc(p.city)}${p.country !== 'India' ? ' · ' + A.esc(p.country) : ''}</div><p>${A.esc(p.desc)}</p>
-      <div class="pr">${pr.main}</div>
       <div class="ck"><span>${A.bhkL(p)} ${A.esc(p.type.toLowerCase())}</span><span>${p.area.toLocaleString('en-IN')} sq ft</span><span>${A.esc(p.features[0])}</span><span>${A.esc(p.status)}</span></div>
+      <div class="pr">${pr.main}</div>
       <a class="btn arrow" href="property.html#${p.id}">View this home</a>`;
     el.classList.remove('out');
   }, aCur < 0 ? 0 : 230);
@@ -51,8 +51,8 @@ function arc() {
   const f = prog(el) * (ARC.length - 1);
   const i = Math.round(f);
   if (i !== aCur) { arcInfo(i); aCur = i; }
-  const R = mob ? H * .5 : H * .8, x0 = mob ? W * .3 : W * .55, cx = x0 + R, cy = mob ? H * .33 : H / 2;
-  const w = mob ? Math.min(W * .52, 260) : Math.min(W * .3, 460), h = w * .7, step = mob ? .6 : .46;
+  const R = mob ? H * .5 : H * .8, x0 = mob ? W * .3 : W * .62, cx = x0 + R, cy = mob ? H * .33 : H / 2;
+  const w = mob ? Math.min(W * .52, 260) : Math.min(W * .27, 430), h = w * .7, step = mob ? .6 : .46;
   const tr = $('#track'); tr.style.left = (cx - R) + 'px'; tr.style.top = (cy - R) + 'px'; tr.style.width = tr.style.height = R * 2 + 'px';
   aimgs.forEach((a, k) => {
     const th = (k - f) * step, at = Math.abs(th);
@@ -111,12 +111,14 @@ addEventListener('resize', () => { cMeasure = null; });
 
 /* ---------- zoom with early details ---------- */
 const PTS = [
-  { x: 56, y: 9, t: 'Roof terrace', s: 'Glass-balustrade sky deck with an outdoor kitchen and city views.', img: 'ggn-4' },
-  { x: 57, y: 33, t: 'Floor-to-ceiling glazing', s: 'Double low-E glass on every bedroom, facing the greens.', img: 'ggn-3' },
-  { x: 63, y: 60, t: 'Living opens to the deck', s: 'Pocket sliders turn the living and dining into one pool room.', img: 'ggn-2' },
-  { x: 50, y: 80, t: 'Heated lap pool, 18 m', s: 'Year-round temperature control with a sculpted water feature.', img: 'ggn-5' }
+  { x: 56, y: 9, t: 'Roof terrace', s: 'Glass-balustrade sky deck with an outdoor kitchen.', img: 'ggn-4', cx: .04, j: .1, r: -3 },
+  { x: 57, y: 33, t: 'Floor-to-ceiling glazing', s: 'Double low-E glass on every bedroom, facing the greens.', img: 'ggn-3', cx: .78, j: .7, r: 2.5 },
+  { x: 30, y: 52, t: 'Private guest wing', s: 'Its own entrance, en-suite and a courtyard garden.', img: 'ggn-2', cx: .13, j: .55, r: 2 },
+  { x: 63, y: 60, t: 'Living opens to the deck', s: 'Pocket sliders turn living and dining into one pool room.', img: 'ggn-5', cx: .71, j: .05, r: -2 },
+  { x: 12, y: 72, t: 'Sculpted water feature', s: 'A steel arc fountain that lights up after dark.', img: 'ggn-1', pos: '8% 78%', cx: .05, j: .2, r: -1.5 },
+  { x: 50, y: 82, t: 'Heated lap pool, 18 m', s: 'Year-round temperature control and a tanning ledge.', img: 'ggn-1', pos: '55% 90%', cx: .8, j: .9, r: 1.8 }
 ];
-$('#zdots').innerHTML = PTS.map((p, i) => `<span class="dot" data-d="${i}"></span><div class="co" data-c="${i}"><img src="${A.img(p.img)}" alt="" loading="lazy"><b>${p.t}</b><span>${p.s}</span></div>`).join('');
+$('#zdots').innerHTML = PTS.map((p, i) => `<span class="dot" data-d="${i}"></span><div class="co" data-c="${i}" style="--r:${p.r}deg"><img src="${A.img(p.img)}" alt="" loading="lazy" ${p.pos ? `style="object-position:${p.pos}"` : ''}><b>${p.t}</b><span>${p.s}</span></div>`).join('');
 const IW = 1600, IH = 1061;
 function zoom() {
   const p = prog($('#zoom')), W = innerWidth, H = $('#zoom .pin').clientHeight, mob = W < 760;
@@ -129,26 +131,25 @@ function zoom() {
   $('#zoom .head').style.opacity = clamp(1 - k * 2.2);
   const left = W / 2 - fw / 2, top = cy - fh / 2;
   const sc = Math.max(fw / IW, fh / IH), iw = IW * sc, ih = IH * sc, ix = left + (fw - iw) / 2, iy = top + (fh - ih) / 2;
-  const endOn = p > .9;
-  const last = PTS.reduce((a, _, j) => p > .14 + j * .08 ? j : a, -1);
+  const endOn = p > .86;
+  const at = i => .12 + i * .06;
+  const last = PTS.reduce((a, _, j) => p > at(j) ? j : a, -1);
   PTS.forEach((pt, i) => {
-    const on = p > .14 + i * .08;
+    const on = p > at(i);
     const dx = ix + iw * pt.x / 100, dy = iy + ih * pt.y / 100;
     const d = document.querySelector(`[data-d="${i}"]`), c = document.querySelector(`[data-c="${i}"]`);
-    d.style.left = dx + 'px'; d.style.top = dy + 'px'; d.classList.toggle('on', on && dy > top && dy < top + fh);
+    d.style.left = dx + 'px'; d.style.top = dy + 'px'; d.classList.toggle('on', on && dy > top && dy < top + fh && dx > left && dx < left + fw);
     const cw = c.offsetWidth, ch = c.offsetHeight;
-    let cx, cyy, vis = on;
-    if (mob) { cx = (W - cw) / 2; cyy = H - ch - 96; vis = on && i === last && !endOn; }
+    let x, y, vis = on;
+    if (mob) { x = (W - cw) / 2; y = H - ch - 96; vis = on && i === last && k <= .85; }
     else {
-      const col = i % 2, row = Math.floor(i / 2);
-      cx = col ? Math.min(W - cw - 24, left + fw - cw - 28) : Math.max(24, left + 28);
-      cyy = clamp(Math.max(top + 28, 96) + row * (ch + 18), 90, H - ch - 24);
+      const row = Math.floor(i / 2), band = (H - 90 - 130) / 3;
+      x = clamp(pt.cx * W, 16, W - cw - 16);
+      y = 90 + row * band + Math.max(0, band - ch) * pt.j;
     }
-    c.style.left = cx + 'px'; c.style.top = cyy + 'px'; c.classList.toggle('on', vis);
+    c.style.left = x + 'px'; c.style.top = y + 'px'; c.classList.toggle('on', vis);
   });
-  const lb = $('#zlbl');
-  lb.style.left = Math.max(24, left + 30) + 'px'; lb.style.bottom = Math.max(110, H - (top + fh) + 34) + 'px';
-  lb.classList.toggle('on', !mob && k > .85 && !endOn);
+  $('#zlbl').classList.toggle('on', k > .85);
   $('#zend').classList.toggle('on', endOn);
 }
 

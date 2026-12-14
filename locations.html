@@ -11,6 +11,11 @@
 <style>
 .mh{padding:140px 0 50px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
 .mh h1{font-size:clamp(44px,5.8vw,86px)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 34px;padding:6px;background:var(--card);border-radius:18px;width:max-content;max-width:100%;box-shadow:0 6px 24px rgba(74,44,30,.07)}
+.tabs button{flex:none;border:0;background:none;border-radius:12px;padding:12px 22px;font-size:15px;color:var(--mute);transition:background .35s,color .35s}
+.tabs button:hover{color:var(--choc)}
+.tabs button[aria-selected=true]{background:var(--choc);color:#f7efe4}
+.grp{animation:pagein .6s var(--ease) both}
 .split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:50px;padding-bottom:110px}
 .grp{margin-bottom:40px}
 .grp>p{font-size:14px;color:var(--mute);padding-bottom:10px;border-bottom:1px solid var(--line);margin:0}
@@ -45,6 +50,7 @@
 @media(max-width:900px){.mh,.split{grid-template-columns:1fr}.panel{position:static;order:-1}}
 </style>
 <div class="wrap mh"><h1 data-split>India first. <em>Three cities abroad.</em></h1><p class="lead reveal">Five Indian states and only three places outside India — the ones our buyers actually ask for. Fewer markets means we know every building, developer and lane we list.</p></div>
+<div class="wrap"><div class="tabs" id="tabs" role="tablist" aria-label="Choose a country"></div></div>
 <div class="wrap split">
   <div id="list"></div>
   <aside class="panel" id="panel"><div class="pv" id="pv"></div><div id="pi"></div></aside>
@@ -68,7 +74,12 @@ const NOTES = {
 const DL = { sea: 'Sea views', mountain: 'Mountain living', city: 'City life', family: 'Families', vacation: 'Holiday homes', rent: 'Rental income', investment: 'Investors', luxury: 'Luxury', retire: 'Retirement', golf: 'Golf', work: 'Working professionals', tropical: 'Tropical living' };
 const items = MARKETS.flatMap(m => m.regions.map(r => ({ country: m.country, region: r.name, cities: r.cities })));
 const homes = it => PROPS.filter(p => p.region === it.region);
-$('#list').innerHTML = MARKETS.map(m => `<div class="grp reveal"><h4>${m.country === 'India' ? 'India · home market' : m.country}</h4><p>${m.note}</p>${m.regions.map(r => `<button class="mrow" data-r="${A.esc(r.name)}"><b>${A.esc(r.name)}</b><small>${r.cities.join(' · ')}</small><img src="${A.img(homes({ region: r.name })[0].imgs[0])}" alt=""></button>`).join('')}</div>`).join('');
+let sel = 'All';
+const TABS = ['All', ...MARKETS.map(m => m.country)];
+function tabs() { $('#tabs').innerHTML = TABS.map(t => `<button role="tab" aria-selected="${t === sel}" data-tab="${A.esc(t)}">${t === 'All' ? 'All markets' : A.esc(t)}</button>`).join(''); }
+function list() {
+$('#list').innerHTML = MARKETS.filter(m => sel === 'All' || m.country === sel).map(m => `<div class="grp reveal"><h4>${m.country === 'India' ? 'India · home market' : m.country}</h4><p>${m.note}</p>${m.regions.map(r => `<button class="mrow" data-r="${A.esc(r.name)}"><b>${A.esc(r.name)}</b><small>${r.cities.join(' · ')}</small><img src="${A.img(homes({ region: r.name })[0].imgs[0])}" alt=""></button>`).join('')}</div>`).join('');
+}
 let cur, rot;
 function pick(name) {
   cur = items.find(x => x.region === name); const hs = homes(cur);
@@ -91,7 +102,8 @@ function pick(name) {
 $('#list').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { pick(b.dataset.r); if (innerWidth < 900) scrollTo({ top: $('#panel').getBoundingClientRect().top + scrollY - 90, behavior: 'smooth' }); } });
 $('#list').addEventListener('mouseover', e => { const b = e.target.closest('[data-r]'); if (b && matchMedia('(hover:hover)').matches && b.dataset.r !== cur.region) pick(b.dataset.r); });
 document.addEventListener('curchange', () => pick(cur.region));
-pick('Maharashtra'); A.watchReveal();
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; sel = b.dataset.tab; tabs(); list(); const m = MARKETS.find(x => x.country === sel) || MARKETS[0]; pick(m.regions[0].name); A.watchReveal(); });
+tabs(); list(); pick('Maharashtra'); A.watchReveal();
 }
 </script>
 </body>

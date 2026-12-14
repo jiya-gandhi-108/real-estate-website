@@ -239,7 +239,7 @@ window.LEXICON = {
 };
 window.DIMS = [...new Set(Object.values(LEXICON).flatMap(o => Object.keys(o)).concat(PROPS.flatMap(p => Object.keys(p.vec))))];
 
-/* Rooms shown in the 3D walkthrough and construction timelines for the four featured tours */
+/* Rooms shown in the gallery room view and construction timelines for the four featured tours */
 window.TOURS = [
   { id: 'hinjewadi-3bhk', rooms: ['Tower exterior', 'Living room', 'Main bedroom', 'Dining'],
     stages: [['Design & RERA approval', 'Mar 2025', 'build-1'], ['Excavation & foundations', 'Sep 2025', 'build-2'], ['Superstructure — 11 of 18 floors', 'Now', 'build-3'], ['Interiors & finishing', 'Jun 2027', 'pune-2'], ['Handover', 'Dec 2027', 'pune-1']], at: 2 },

@@ -141,7 +141,7 @@ function render() {
     ${P.build ? `<section class="blk" id="progress"><h2>Where construction <em>stands</em></h2><div class="uc reveal"><img src="img/build-3.jpg" alt="Construction site"><div style="padding:10px">
       <div style="display:flex;justify-content:space-between;font-size:15px"><span>${P.progress}% complete</span><span>Possession ${A.esc(P.possession)}</span></div><div class="pb"><i data-w="${P.progress}"></i></div>
       <ul><li><span>Booking amount</span><b>10%</b></li><li><span>During construction</span><b>50%</b></li><li><span>On possession</span><b>40%</b></li></ul>
-      <a class="btn ghost arrow" href="tours.html">Stage-by-stage photos</a><p class="sample" style="margin-top:10px">Sample payment plan; stage photos are representative.</p></div></div></section>` : ''}
+      <a class="btn ghost arrow" href="gallery.html">Stage-by-stage photos</a><p class="sample" style="margin-top:10px">Sample payment plan; stage photos are representative.</p></div></div></section>` : ''}
     <section class="blk" id="location"><h2>Around <em>${A.esc(P.locality)}</em></h2><div class="near reveal"><ol>${near.map(([n, t]) => `<li><span>${A.esc(n)}</span><b>${A.esc(t)}</b></li>`).join('')}</ol><img src="${A.img(P.imgs[P.imgs.length - 1])}" alt="" loading="lazy"></div><p class="sample" style="margin-top:12px">Approximate drive or walk times at off-peak hours.</p></section>
     <section class="blk" id="costs"><h2>Price <em>& loan</em></h2><div class="calc">
       <div><label for="down">Down payment <b id="downv"></b></label><input type="range" id="down" min="10" max="60" value="25">

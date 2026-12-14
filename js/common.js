@@ -76,7 +76,7 @@
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg>'
   };
   function header(active) {
-    const links = [['index.html', 'Home'], ['properties.html', 'Properties'], ['locations.html', 'Markets'], ['tours.html', '3D tours'], ['contact.html', 'Contact']];
+    const links = [['index.html', 'Home'], ['properties.html', 'Properties'], ['locations.html', 'Markets'], ['gallery.html', 'Gallery'], ['contact.html', 'Contact']];
     const h = document.createElement('header'); h.className = 'hdr';
     h.innerHTML = `<div class="wrap"><a class="logo" href="index.html">AARNA</a>
       <nav class="nav" id="nav">${links.map(([u, t]) => `<a href="${u}" ${t === active ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
@@ -95,9 +95,12 @@
     const inp = h.querySelector('#hq'), drop = h.querySelector('#sdrop');
     const TIPS = ['Sea-facing penthouse in Mumbai', 'Family 3 BHK near metro', 'Quiet hill home for my parents', 'Villa that earns rental income', 'Dubai investment under 5M AED'];
     const open = () => { h.classList.add('searching'); solid(); setTimeout(() => inp.focus(), 60); live(); };
-    const close = () => { h.classList.remove('searching'); drop.classList.remove('on'); solid(); };
+    const close = () => { h.classList.remove('searching'); drop.classList.remove('on'); lastQ = null; solid(); };
+    let lastQ = null;
     function live() {
       const q = inp.value.trim();
+      if (q === lastQ && drop.classList.contains('on') && drop.innerHTML) return;
+      lastQ = q;
       if (!q) { drop.innerHTML = `<div class="tips">${TIPS.map(t => `<button type="button">${t}</button>`).join('')}</div>`; drop.classList.add('on'); return; }
       const r = search(q).results.slice(0, 4);
       drop.innerHTML = (r.length ? r.map(x => `<a href="property.html#${x.p.id}"><img src="${img(x.p.imgs[0])}" alt=""><span><b>${esc(x.p.name)}</b><small>${esc(x.p.locality)}, ${esc(x.p.city)} · ${price(x.p).main}</small></span><span class="m">${x.pct ? x.pct + '% match' : ''}</span></a>`).join('') : '<p style="padding:14px">No close matches yet — try different words.</p>') + `<a class="all" href="properties.html" data-all>See all results for “${esc(q)}”</a>`;
@@ -105,10 +108,33 @@
     }
     h.querySelector('#sopen').onclick = open; h.querySelector('#sclose').onclick = close;
     let t; inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(live, 120); });
-    drop.addEventListener('click', e => { const b = e.target.closest('.tips button'); if (b) { inp.value = b.textContent; live(); inp.focus(); } if (e.target.closest('[data-all]')) handoff({ q: inp.value }); });
+    /* keep focus in the search box while pressing a result, so the keyboard/layout doesn't shift and close it */
+    drop.addEventListener('pointerdown', e => { downInside = true; if (e.pointerType === 'mouse') e.preventDefault(); });
+    drop.addEventListener('click', e => {
+      e.stopPropagation();
+      const b = e.target.closest('.tips button');
+      if (b) { inp.value = b.textContent; live(); inp.focus(); return; }
+      const link = e.target.closest('a[href]'); if (!link) return;
+      e.preventDefault();
+      if (link.hasAttribute('data-all')) handoff({ q: inp.value });
+      const href = link.getAttribute('href'), here = location.pathname.split('/').pop() || 'index.html';
+      if (href.split('#')[0] === here) {
+        close(); if (!link.hasAttribute('data-all')) inp.value = '';
+        if (link.hasAttribute('data-all')) document.dispatchEvent(new CustomEvent('handoff'));
+        else if (href.includes('#')) location.hash = href.split('#')[1];
+      } else go(href);
+    });
     h.querySelector('#sbar').addEventListener('submit', e => { e.preventDefault(); handoff({ q: inp.value }); if (/properties\.html/.test(location.pathname)) { close(); document.dispatchEvent(new CustomEvent('handoff')); } else go('properties.html'); });
     addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); open(); } });
-    document.addEventListener('click', e => { if (h.classList.contains('searching') && !e.target.closest('.hdr')) close(); });
+    let downInside = false;
+    h.addEventListener('pointerdown', () => { downInside = true; });
+    document.addEventListener('pointerdown', e => { if (!e.target.closest || !e.target.closest('.hdr')) downInside = false; }, true);
+    document.addEventListener('click', e => {
+      if (!h.classList.contains('searching')) return;
+      const inside = downInside || (e.target.isConnected && e.target.closest('.hdr'));
+      downInside = false;
+      if (!inside) close();
+    });
     updateBadge();
   }
   function footer() {
@@ -119,7 +145,7 @@
         <label class="cur">Show prices in <select id="fcur">${Object.keys(RATES).map(c => `<option ${c === curSel() ? 'selected' : ''}>${c}</option>`).join('')}</select></label></div>
       <div><h4>India</h4>${MARKETS[0].regions.map(r => `<a href="properties.html" data-go-region="${esc(r.name)}">${esc(r.name)}</a>`).join('')}</div>
       <div><h4>International</h4><a href="properties.html" data-go-region="Dubai">Dubai, UAE</a><a href="properties.html" data-go-region="London">London, UK</a><a href="properties.html" data-go-region="Bali">Bali, Indonesia</a><a href="locations.html">All markets</a></div>
-      <div><h4>Company</h4><a href="contact.html">Contact</a><a href="properties.html">Search homes</a><a href="tours.html">3D tours</a><a href="properties.html#shortlist">Your shortlist</a></div></div>
+      <div><h4>Company</h4><a href="contact.html">Contact</a><a href="properties.html">Search homes</a><a href="gallery.html">Gallery</a><a href="properties.html#shortlist">Your shortlist</a></div></div>
       <div class="bottom"><span>© 2026 AARNA Estates · Sample brand and listings for demonstration</span><span>Mumbai · Gurugram · Bengaluru · Dubai · London</span></div></div>`;
     document.body.appendChild(f);
     f.querySelectorAll('[data-go-region]').forEach(a => a.addEventListener('click', () => handoff({ region: a.dataset.goRegion })));
