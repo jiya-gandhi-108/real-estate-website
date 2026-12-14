@@ -35,7 +35,7 @@
     store.set('short', s); updateBadge(); toast(i < 0 ? 'Saved to your shortlist' : 'Removed from shortlist');
     return i < 0;
   }
-  function updateBadge() { const b = document.querySelector('.shortbtn b'); if (b) { const n = short().length; b.textContent = n; b.style.display = n ? 'grid' : 'none'; } }
+  function updateBadge() { const b = document.querySelector('.hdr .shortic b'); if (b) { const n = short().length; b.textContent = n; b.style.display = n ? 'grid' : 'none'; const a = b.parentElement; a.setAttribute('aria-label', n ? 'Shortlist, ' + n + (n === 1 ? ' home' : ' homes') + ' saved' : 'Shortlist'); if (n) { a.classList.remove('bump'); void a.offsetWidth; a.classList.add('bump'); } } }
 
   let tt;
   function toast(msg) {
@@ -81,7 +81,7 @@
     h.innerHTML = `<div class="wrap"><a class="logo" href="index.html">AARNA</a>
       <nav class="nav" id="nav">${links.map(([u, t]) => `<a href="${u}" ${t === active ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
       <div class="tools"><button class="ic" id="sopen" aria-label="Search homes">${ICON.search}</button>
-        <a class="ic" href="properties.html#shortlist" aria-label="Shortlist">${ICON.heart}<b></b></a>
+        <a class="ic shortic" href="properties.html#shortlist" aria-label="Shortlist">${ICON.heart}<b></b></a>
         <button class="ic burger" aria-label="Menu" aria-expanded="false">${ICON.menu}</button></div>
       <form class="sbar" role="search" id="sbar">${ICON.search.replace('<svg', '<svg width="20" height="20"')}<label class="sr" for="hq">Describe the home you want</label>
         <input id="hq" autocomplete="off" placeholder="Describe a home — “quiet villa with a pool in Goa”"><button class="ic" type="button" id="sclose" aria-label="Close search">${ICON.close}</button></form>

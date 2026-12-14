@@ -51,17 +51,21 @@ function arc() {
   const f = prog(el) * (ARC.length - 1);
   const i = Math.round(f);
   if (i !== aCur) { arcInfo(i); aCur = i; }
-  const R = mob ? H * .5 : H * .8, x0 = mob ? W * .3 : W * .62, cx = x0 + R, cy = mob ? H * .33 : H / 2;
-  const w = mob ? Math.min(W * .52, 260) : Math.min(W * .27, 430), h = w * .7, step = mob ? .6 : .46;
-  const tr = $('#track'); tr.style.left = (cx - R) + 'px'; tr.style.top = (cy - R) + 'px'; tr.style.width = tr.style.height = R * 2 + 'px';
+  const R = mob ? W * .95 : H * .8, x0 = W * .62, cx = x0 + R, cy = H / 2;
+  const w = mob ? Math.min(W * .64, 360) : Math.min(W * .27, 430), h = w * .7, step = mob ? .7 : .46;
+  const panelTop = mob ? el.querySelector('.txt').offsetTop : 0;
+  const yc = mob ? Math.max(100 + h / 2, (88 + panelTop) / 2 + R * (1 - Math.cos(step)) * .45) : 0;
+  const tr = $('#track'); tr.style.display = mob ? 'none' : ''; tr.style.left = (cx - R) + 'px'; tr.style.top = (cy - R) + 'px'; tr.style.width = tr.style.height = R * 2 + 'px';
   aimgs.forEach((a, k) => {
     const th = (k - f) * step, at = Math.abs(th);
-    if (at > 1.9) { a.style.opacity = 0; a.style.visibility = 'hidden'; return; }
+    if (at > (mob ? 1.05 : 1.9)) { a.style.opacity = 0; a.style.visibility = 'hidden'; return; }
     a.style.visibility = 'visible';
-    const x = cx - R * Math.cos(th), y = cy + R * Math.sin(th), s = 1 - Math.min(at, 1.6) * .36;
+    const x = mob ? W / 2 + R * Math.sin(th) : cx - R * Math.cos(th);
+    const y = mob ? yc - R * (1 - Math.cos(th)) : cy + R * Math.sin(th);
+    const s = 1 - Math.min(at, 1.6) * (mob ? .3 : .36);
     a.style.width = w + 'px'; a.style.height = h + 'px';
-    a.style.transform = `translate(${x - w / 2}px, ${y - h / 2}px) rotate(${-th * 16}deg) scale(${s})`;
-    a.style.opacity = clamp(1.75 - at);
+    a.style.transform = `translate(${x - w / 2}px, ${y - h / 2}px) rotate(${(mob ? th : -th) * 16}deg) scale(${s})`;
+    a.style.opacity = mob ? clamp((1.05 - at) * 4) : clamp(1.75 - at);
     a.style.zIndex = 100 - Math.round(at * 20);
     a.classList.toggle('c', at < .2);
   });
@@ -121,7 +125,7 @@ const PTS = [
 $('#zdots').innerHTML = PTS.map((p, i) => `<span class="dot" data-d="${i}"></span><div class="co" data-c="${i}" style="--r:${p.r}deg"><img src="${A.img(p.img)}" alt="" loading="lazy" ${p.pos ? `style="object-position:${p.pos}"` : ''}><b>${p.t}</b><span>${p.s}</span></div>`).join('');
 const IW = 1600, IH = 1061;
 function zoom() {
-  const p = prog($('#zoom')), W = innerWidth, H = $('#zoom .pin').clientHeight, mob = W < 760;
+  const p = prog($('#zoom')), W = innerWidth, H = $('#zoom .pin').clientHeight, mob = W < 1000;
   const W0 = Math.min(W * (mob ? .9 : .82), 1240), H0 = Math.min(W0 * IH / IW, H * (mob ? .5 : .64));
   const k = ease(clamp(p / .55));
   const fw = lerp(W0, W, k), fh = lerp(H0, H, k), cy = lerp(H * .6, H / 2, k);
@@ -143,7 +147,7 @@ function zoom() {
     let x, y, vis = on;
     if (mob) { x = (W - cw) / 2; y = H - ch - 96; vis = on && i === last && k <= .85; }
     else {
-      const row = Math.floor(i / 2), band = (H - 90 - 130) / 3;
+      const row = Math.floor(i / 2), band = (H - 90 - 235) / 3;
       x = clamp(pt.cx * W, 16, W - cw - 16);
       y = 90 + row * band + Math.max(0, band - ch) * pt.j;
     }

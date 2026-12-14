@@ -42,7 +42,9 @@ button{cursor:pointer}
 .ic{position:relative;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;text-decoration:none;transition:background .3s}
 .ic:hover{background:rgba(127,100,80,.14)}
 .ic svg{width:21px;height:21px}
-.ic b{position:absolute;top:4px;right:2px;min-width:17px;height:17px;border-radius:9px;background:var(--car);color:#fff;font-size:10.5px;display:grid;place-items:center;padding:0 4px;font-weight:500}
+.ic b{display:none;position:absolute;top:4px;right:2px;min-width:17px;height:17px;border-radius:9px;background:var(--car);color:#fff;font-size:10.5px;display:grid;place-items:center;padding:0 4px;font-weight:500}
+.shortic.bump b{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.45)}}
 .burger{display:none}
 .sbar{position:absolute;inset:14px 20px;display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:0 8px 0 18px;color:var(--ink);opacity:0;pointer-events:none;transform:scaleX(.6);transform-origin:right;transition:opacity .35s,transform .5s var(--ease)}
 .hdr.searching .sbar{opacity:1;pointer-events:auto;transform:none}
@@ -68,7 +70,7 @@ button{cursor:pointer}
 .card .ph{position:relative;aspect-ratio:16/11;overflow:hidden;margin:8px 8px 0;border-radius:14px}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .card:hover .ph img{transform:scale(1.07)}
-.card .st{position:absolute;left:12px;top:12px;padding:5px 10px;font-size:12px;background:rgba(255,252,247,.92);color:var(--choc);border-radius:8px;font-weight:500}
+.card .st{position:absolute;left:12px;top:12px;max-width:calc(100% - 70px);line-height:1.35;padding:5px 10px;font-size:12px;background:rgba(255,252,247,.92);color:var(--choc);border-radius:8px;font-weight:500}
 .card .st.uc{background:var(--choc);color:#f7efe4}
 .card .match{position:absolute;left:12px;bottom:12px;padding:5px 10px;font-size:12.5px;background:var(--car);color:#fff;border-radius:8px;font-weight:500}
 .card .heart{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,252,247,.92);color:var(--choc);display:grid;place-items:center;font-size:17px;transition:transform .3s var(--ease)}
