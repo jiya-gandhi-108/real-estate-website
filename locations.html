@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Markets · AARNA Estates</title>
+<meta name="claude:search" content="Markets page of a sample real estate agency that sells mainly in India (Maharashtra, Goa, Haryana, Karnataka, Himachal Pradesh) plus Dubai, London and Bali. Hovering a state or city swaps a large property photo stage and shows its homes, price range and buying notes.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-solid="1">
+<style>
+.mh{padding:140px 0 50px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.mh h1{font-size:clamp(44px,5.8vw,86px)}
+.split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:50px;padding-bottom:110px}
+.grp{margin-bottom:40px}
+.grp>p{font-size:14px;color:var(--mute);padding-bottom:10px;border-bottom:1px solid var(--line);margin:0}
+.grp>h4{font:500 13px var(--sans);letter-spacing:.08em;color:var(--car);margin:0 0 6px}
+.mrow{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:18px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:#b09c88;transition:color .4s,padding .5s var(--ease)}
+.mrow b{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.4vw,46px);line-height:1}
+.mrow small{font-size:13.5px;color:var(--mute);text-align:right}
+.mrow img{position:absolute;right:0;top:50%;width:0;height:56px;object-fit:cover;border-radius:12px;transform:translateY(-50%);transition:width .6s var(--ease)}
+.mrow:hover,.mrow.on{color:var(--choc);padding-left:14px}
+.mrow.on img{width:86px}
+.mrow.on small{opacity:0}
+.panel{position:sticky;top:100px;align-self:start}
+.pv{position:relative;aspect-ratio:4/3;border-radius:30px;overflow:hidden;background:var(--sand)}
+.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s var(--ease),transform 6s var(--ease);transform:scale(1.08)}
+.pv img.on{opacity:1;transform:scale(1)}
+.pv::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,26,18,.7),transparent 45%)}
+.pv .t{position:absolute;z-index:2;left:24px;bottom:20px;color:#fff}
+.pv .t h2{color:#fff;font-size:clamp(40px,4.4vw,64px)}
+.pv .t span{font-size:14px;color:#eadbc6}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.facts div{background:var(--card);border-radius:18px;padding:14px 16px}
+.facts small{display:block;font-size:12.5px;color:var(--mute)}
+.facts b{font-weight:500;font-size:16px;color:var(--choc)}
+.notes{font-size:15.5px;color:#5d4a3d;margin:6px 0 16px}
+.homes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:18px}
+.homes a{position:relative;display:block;height:150px;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff}
+.homes img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.homes a:hover img{transform:scale(1.07)}
+.homes a::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,26,18,.8),transparent 60%)}
+.homes span{position:absolute;z-index:2;left:12px;right:12px;bottom:10px;font-size:14px;line-height:1.3}
+.homes small{color:#eadbc6}
+@media(max-width:900px){.mh,.split{grid-template-columns:1fr}.panel{position:static;order:-1}}
+</style>
+<div class="wrap mh"><h1 data-split>India first. <em>Three cities abroad.</em></h1><p class="lead reveal">Five Indian states and only three places outside India — the ones our buyers actually ask for. Fewer markets means we know every building, developer and lane we list.</p></div>
+<div class="wrap split">
+  <div id="list"></div>
+  <aside class="panel" id="panel"><div class="pv" id="pv"></div><div id="pi"></div></aside>
+</div>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+A.header('Markets'); A.footer();
+const NOTES = {
+  Maharashtra: 'Mumbai for sea-facing towers and compact rental flats; Pune for family homes near the IT corridor. Stamp duty around 6% in Mumbai, MahaRERA registration on every project.',
+  Goa: 'North Goa villas and flats for second homes and managed holiday rentals. We verify land conversion and coastal-zone rules before listing.',
+  Haryana: 'Gurugram’s Golf Course Road and its extension for large villas and high-floor family flats close to Delhi and the airport. HRERA-registered projects only.',
+  Karnataka: 'Bengaluru’s Whitefield and Indiranagar for tech families — bungalows near the ITPL corridor and flats on the metro line.',
+  'Himachal Pradesh': 'Hill homes in Kasauli and above Shimla. Non-Himachali buyers usually need state permission (Section 118) — our legal team handles it.',
+  Dubai: 'Freehold for foreign and NRI buyers. 4% DLD transfer fee; homes from AED 2M can support a Golden Visa application.',
+  London: 'Freehold family houses in Hampstead and Notting Hill. Overseas buyers pay an extra stamp-duty surcharge — we model it before you offer.',
+  Bali: 'Foreign buyers hold villas on long leaseholds. We list only titled, permitted villas with professional rental management.'
+};
+const DL = { sea: 'Sea views', mountain: 'Mountain living', city: 'City life', family: 'Families', vacation: 'Holiday homes', rent: 'Rental income', investment: 'Investors', luxury: 'Luxury', retire: 'Retirement', golf: 'Golf', work: 'Working professionals', tropical: 'Tropical living' };
+const items = MARKETS.flatMap(m => m.regions.map(r => ({ country: m.country, region: r.name, cities: r.cities })));
+const homes = it => PROPS.filter(p => p.region === it.region);
+$('#list').innerHTML = MARKETS.map(m => `<div class="grp reveal"><h4>${m.country === 'India' ? 'India · home market' : m.country}</h4><p>${m.note}</p>${m.regions.map(r => `<button class="mrow" data-r="${A.esc(r.name)}"><b>${A.esc(r.name)}</b><small>${r.cities.join(' · ')}</small><img src="${A.img(homes({ region: r.name })[0].imgs[0])}" alt=""></button>`).join('')}</div>`).join('');
+let cur, rot;
+function pick(name) {
+  cur = items.find(x => x.region === name); const hs = homes(cur);
+  document.querySelectorAll('.mrow').forEach(b => b.classList.toggle('on', b.dataset.r === name));
+  const imgs = hs.flatMap(p => p.imgs.slice(0, 2));
+  $('#pv').innerHTML = imgs.map((n, i) => `<img src="${A.img(n)}" alt="" class="${i ? '' : 'on'}">`).join('') + `<div class="t"><span>${A.esc(cur.country)} · ${cur.cities.join(', ')}</span><h2>${A.esc(cur.region)}</h2></div>`;
+  let k = 0; clearInterval(rot);
+  rot = setInterval(() => { const all = $('#pv').querySelectorAll('img'); if (all.length < 2) return; all[k].classList.remove('on'); k = (k + 1) % all.length; all[k].classList.add('on'); }, 3000);
+  const c = A.curSel(), vals = hs.map(A.inr), lo = Math.min(...vals), hi = Math.max(...vals);
+  const types = [...new Set(hs.map(p => p.type === 'Flat' ? p.bhk + ' BHK flats' : p.type + 's'))].join(', ');
+  const v = {}; hs.forEach(p => { for (const d in p.vec) if (DL[d]) v[d] = (v[d] || 0) + p.vec[d]; });
+  const best = Object.entries(v).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => DL[x[0]]).join(' & ');
+  $('#pi').innerHTML = `<div class="facts"><div><small>Price range</small><b>${lo === hi ? A.fmt(lo / RATES[c], c) : A.fmt(lo / RATES[c], c) + ' – ' + A.fmt(hi / RATES[c], c)}</b></div><div><small>Homes</small><b>${A.esc(types)}</b></div><div><small>Best for</small><b>${A.esc(best)}</b></div></div>
+    <p class="notes">${A.esc(NOTES[cur.region] || '')}</p>
+    <div class="homes">${hs.map(p => `<a href="property.html#${p.id}"><img src="${A.img(p.imgs[0])}" alt=""><span>${A.esc(p.name)}<br><small>${A.price(p).main}</small></span></a>`).join('')}</div>
+    <a class="btn arrow" href="properties.html" id="goall">See homes in ${A.esc(cur.region)}</a>
+    <p class="sample" style="margin-top:12px">Buying notes are a general overview, not legal or tax advice.</p>`;
+  $('#goall').onclick = () => A.handoff({ region: cur.region });
+}
+$('#list').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { pick(b.dataset.r); if (innerWidth < 900) scrollTo({ top: $('#panel').getBoundingClientRect().top + scrollY - 90, behavior: 'smooth' }); } });
+$('#list').addEventListener('mouseover', e => { const b = e.target.closest('[data-r]'); if (b && matchMedia('(hover:hover)').matches && b.dataset.r !== cur.region) pick(b.dataset.r); });
+document.addEventListener('curchange', () => pick(cur.region));
+pick('Maharashtra'); A.watchReveal();
+}
+</script>
+</body>
+</html>

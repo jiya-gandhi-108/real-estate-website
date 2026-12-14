@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D tours · AARNA Estates</title>
+<meta name="claude:search" content="3D tours page of a sample real estate agency: choose one of four homes, then drag to look around a 360-degree photo walkthrough of its rooms, or switch to a construction timeline that shows each building stage. Warm beige and chocolate-brown look.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-solid="1">
+<style>
+.th{padding:130px 0 30px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end}
+.th h1{font-size:clamp(42px,5.4vw,80px)}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.pk{position:relative;height:150px;border:0;padding:0;border-radius:20px;overflow:hidden;text-align:left;color:#fff;transition:transform .5s var(--ease),box-shadow .5s}
+.pk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.pk:hover img{transform:scale(1.07)}
+.pk::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,26,18,.85),transparent 65%);transition:background .4s}
+.pk span{position:absolute;z-index:2;left:16px;right:16px;bottom:14px;line-height:1.25}
+.pk b{display:block;font-family:var(--serif);font-size:22px;font-weight:500}
+.pk small{font-size:12.5px;color:#eadbc6}
+.pk[aria-selected=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--choc);transform:translateY(-4px)}
+.pk[aria-selected=false]::after{background:linear-gradient(0deg,rgba(43,26,18,.88),rgba(43,26,18,.35))}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;margin-bottom:24px}
+.view{position:relative;height:min(74svh,680px);min-height:440px;border-radius:28px;overflow:hidden;background:#2b1a12;cursor:grab;touch-action:pan-y}
+.view.drag{cursor:grabbing}
+.view canvas{display:block;width:100%;height:100%}
+.ui{position:absolute;left:16px;top:16px;display:flex;gap:4px;background:rgba(255,252,247,.92);padding:4px;border-radius:14px;z-index:3}
+.ui button{border:0;background:none;color:var(--choc);border-radius:10px;padding:10px 16px;font-size:14px}
+.ui button[aria-pressed=true]{background:var(--choc);color:#fff}
+.room{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;background:rgba(255,252,247,.92);color:var(--choc);padding:10px 18px;border-radius:14px;font-size:14px;white-space:nowrap;pointer-events:none}
+.room b{color:var(--car);font-weight:600;margin-right:8px}
+.zm{position:absolute;right:16px;top:16px;z-index:3;display:flex;flex-direction:column;gap:6px}
+.zm button{width:44px;height:44px;border-radius:14px;border:0;background:rgba(255,252,247,.92);color:var(--choc);font-size:20px}
+.hint{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none;transition:opacity .6s}
+.hint span{display:flex;align-items:center;gap:12px;background:rgba(43,26,18,.6);color:#fff;padding:14px 22px;border-radius:16px;font-size:15px;backdrop-filter:blur(8px)}
+.hint i{width:26px;height:26px;border:1.5px solid #fff;border-radius:50%;position:relative;animation:sway 1.8s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateX(-10px)}50%{transform:translateX(10px)}}
+.load{position:absolute;inset:0;display:grid;place-items:center;background:#2b1a12;z-index:4;font-size:14px;color:#d9c8b4;transition:opacity .5s}
+.build{position:absolute;inset:0;z-index:2;display:none;background:#2b1a12}
+.build.on{display:block}
+.build .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .8s,transform 4s var(--ease)}
+.build .ph img.on{opacity:1;transform:none}
+.build .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,26,18,.92),rgba(43,26,18,.05) 55%),linear-gradient(180deg,rgba(43,26,18,.75),transparent 40%)}
+.build .cap{position:absolute;left:26px;top:80px;z-index:2;color:#fff;max-width:440px}
+.build .cap h3{color:#fff;font-size:34px;margin-bottom:6px}
+.build .cap small{color:#e5d4bf;font-size:14px}
+.build .rail{position:absolute;left:24px;right:24px;bottom:20px;z-index:2}
+.nodes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.node{border:0;background:none;text-align:left;color:#cdb9a3;padding:10px 0 0;border-top:2px solid rgba(255,255,255,.2);font-size:12.5px;line-height:1.35}
+.node b{display:block;color:#fff;font-weight:500;font-size:13.5px}
+.node.done{border-color:#c9a27e}
+.node.now{border-color:#fff}
+.node.sel b{color:#ecc9a6}
+.build input[type=range]{width:100%;accent-color:#ecc9a6}
+.side{background:var(--card);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.side h3{font-size:32px}
+.side .loc{color:var(--mute);font-size:14px}
+.side .price{font-family:var(--serif);font-size:32px;font-weight:600;color:var(--choc)}
+.side .ck{display:grid;gap:8px;font-size:14.5px}
+.side .ck span::before{content:'✓';color:var(--car);font-weight:600;margin-right:8px}
+.prog{height:7px;background:var(--bg2);border-radius:7px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--car);border-radius:7px;transition:width .9s var(--ease)}
+.side .btn{margin-top:auto}
+.more{padding:60px 0 120px}
+.live{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.live div{position:relative;border-radius:28px;overflow:hidden;min-height:380px;display:flex;align-items:end;padding:30px;color:#fff}
+.live img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.live div::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,26,18,.85),transparent 60%)}
+.live span{position:relative;z-index:2;max-width:40ch}
+.live h3{color:#fff;font-size:36px;margin-bottom:8px}
+.live p{color:#eadbc6;margin-bottom:18px}
+@media(max-width:980px){.th{grid-template-columns:1fr}.pick{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:1fr}.live{grid-template-columns:1fr}.node span{display:none}.view{height:60svh}}
+</style>
+<div class="wrap">
+  <div class="th"><h1 data-split>Walk through it <em>before you fly in</em></h1><p class="lead reveal">Choose a home, then drag to look around. Switch to construction to see exactly where an under-construction project stands today.</p></div>
+  <div class="pick" id="pick" role="tablist"></div>
+  <div class="stage">
+    <div class="view" id="view">
+      <div class="ui"><button id="m3d" aria-pressed="true">360° walkthrough</button><button id="mb" aria-pressed="false">Construction</button></div>
+      <div class="zm"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+      <div class="hint" id="hint"><span><i></i>Drag to look around</span></div>
+      <div class="room" id="room"></div>
+      <div class="load" id="load">Preparing the walkthrough…</div>
+      <div class="build" id="build"><div class="ph" id="bph"></div>
+        <div class="cap"><h3 id="bt"></h3><small id="bd"></small></div>
+        <div class="rail"><div class="nodes" id="nodes"></div><label class="sr" for="br">Construction timeline</label><input type="range" id="br" min="0" max="400" value="0"></div></div>
+    </div>
+    <aside class="side" id="side"></aside>
+  </div>
+  <p class="sample">Walkthroughs are built from each listing’s own photos; construction photos are representative of each stage.</p>
+</div>
+<section class="more"><div class="wrap live">
+  <div class="reveal"><img src="img/dhe-2.jpg" alt="" loading="lazy"><span><h3>Live video viewing</h3><p>Your advisor walks the home with you on a video call — open cupboards, test taps, check the view at sunset.</p><a class="btn light arrow" href="contact.html">Book a video viewing</a></span></div>
+  <div class="reveal"><img src="img/pune-5.jpg" alt="" loading="lazy"><span><h3>Monthly site updates</h3><p>For under-construction homes we send fresh photos and a short progress note every month until handover.</p><a class="btn light arrow" href="properties.html">See new launches</a></span></div>
+</div></section>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+A.header('3D tours'); A.footer();
+let tour = 0, mode = '3d', V = null;
+$('#pick').innerHTML = TOURS.map((t, i) => { const p = A.byId(t.id); return `<button class="pk" role="tab" aria-selected="${!i}" data-t="${i}"><img src="${A.img(p.imgs[0])}" alt=""><span><b>${A.esc(p.name)}</b><small>${A.esc(p.city)} · ${p.status === 'Under construction' ? 'Under construction' : 'Ready to move'}</small></span></button>`; }).join('');
+$('#pick').onclick = e => { const b = e.target.closest('[data-t]'); if (b) pick(+b.dataset.t); };
+function side() {
+  const t = TOURS[tour], p = A.byId(t.id), pr = A.price(p), pct = p.progress || 100;
+  $('#side').innerHTML = `<h3>${A.esc(p.name)}</h3><div class="loc">${A.esc(p.locality)}, ${A.esc(p.city)}</div><div class="price">${pr.main}</div>
+    <div class="ck"><span>${A.bhkL(p)} ${A.esc(p.type.toLowerCase())}</span><span>${p.area.toLocaleString('en-IN')} sq ft</span><span>Possession: ${A.esc(p.possession)}</span><span>${A.esc(p.rera)}</span></div>
+    <div><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px"><span>Construction</span><span>${pct}% complete</span></div><div class="prog"><i style="width:${pct}%"></i></div></div>
+    <a class="btn arrow" href="property.html#${p.id}">Full details</a>`;
+}
+function renderBuild() {
+  const t = TOURS[tour];
+  $('#bph').innerHTML = t.stages.map((s, i) => `<img src="${A.img(s[2])}" alt="${A.esc(s[0])}" class="${i === t.at ? 'on' : ''}">`).join('');
+  $('#nodes').innerHTML = t.stages.map((s, i) => `<button class="node ${i < t.at || (i === t.at && t.at === 4) ? 'done' : i === t.at ? 'now' : ''}" data-n="${i}"><b>${A.esc(s[1])}</b><span>${A.esc(s[0])}</span></button>`).join('');
+  $('#br').value = t.at * 100; at(t.at * 100);
+}
+function at(v) {
+  const t = TOURS[tour], i = Math.round(v / 100), s = t.stages[i];
+  document.querySelectorAll('#bph img').forEach((im, k) => im.classList.toggle('on', k === i));
+  document.querySelectorAll('#nodes .node').forEach((n, k) => n.classList.toggle('sel', k === i));
+  $('#bt').textContent = s[0];
+  $('#bd').textContent = (i < t.at ? 'Completed · ' : i === t.at ? (t.at === 4 ? 'Handed over · ' : 'In progress now · ') : 'Planned · ') + s[1];
+}
+$('#br').oninput = e => at(+e.target.value);
+$('#nodes').onclick = e => { const n = e.target.closest('[data-n]'); if (n) { $('#br').value = n.dataset.n * 100; at(n.dataset.n * 100); } };
+function setMode(m) {
+  mode = m; $('#m3d').setAttribute('aria-pressed', m === '3d'); $('#mb').setAttribute('aria-pressed', m === 'build');
+  $('#build').classList.toggle('on', m === 'build'); $('#room').style.display = $('.zm').style.display = m === '3d' ? '' : 'none';
+  if (m === 'build') renderBuild(); else if (V) V.draw();
+}
+$('#m3d').onclick = () => setMode('3d'); $('#mb').onclick = () => setMode('build');
+function pick(i) {
+  tour = i; document.querySelectorAll('.pk').forEach((b, k) => b.setAttribute('aria-selected', k === i));
+  side(); if (mode === 'build') renderBuild(); if (V) V.load(i);
+}
+side();
+document.addEventListener('curchange', side);
+
+function init() {
+  if (!window.THREE) { $('#load').textContent = 'The 3D viewer could not load — the construction view still works.'; return null; }
+  const view = $('#view'), R = 10;
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  view.prepend(renderer.domElement);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x2b1a12); scene.fog = new THREE.Fog(0x2b1a12, 10, 24);
+  const cam = new THREE.PerspectiveCamera(68, 1, .1, 100);
+  const group = new THREE.Group(); scene.add(group);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(R * 1.2, 64), new THREE.MeshBasicMaterial({ color: 0x3a2418 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -4.4; scene.add(floor);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(1.3, 1.34, 64), new THREE.MeshBasicMaterial({ color: 0xc9a27e }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = -4.39; scene.add(ring);
+  const loader = new THREE.TextureLoader();
+  let yaw = 0, pitch = 0, fov = 68, target = 68, panels = [], animUntil = 0;
+  const size = () => { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); draw(); };
+  function draw() {
+    cam.fov = fov; cam.updateProjectionMatrix();
+    cam.lookAt(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+    renderer.render(scene, cam);
+    if (panels.length) {
+      const a = ((yaw % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      let best = 0, bd = 9; panels.forEach((p, k) => { let d = Math.abs(a - p.c); d = Math.min(d, Math.PI * 2 - d); if (d < bd) { bd = d; best = k; } });
+      $('#room').innerHTML = `<b>${best + 1} / ${panels.length}</b>${A.esc(panels[best].room)}`;
+    }
+  }
+  /* render only while something changes: no auto-rotation */
+  function animate(ms) { animUntil = Math.max(animUntil, performance.now() + ms); requestAnimationFrame(step); }
+  function step(now) {
+    fov += (target - fov) * .14;
+    group.children.forEach(m => m.material.opacity = Math.min(1, (now - m.userData.born) / 600));
+    draw();
+    if (now < animUntil || Math.abs(target - fov) > .05) requestAnimationFrame(step);
+  }
+  function load(i) {
+    const t = TOURS[i], p = A.byId(t.id), n = p.imgs.length, seg = Math.PI * 2 / n, gap = .05;
+    group.children.slice().forEach(c => { group.remove(c); c.geometry.dispose(); if (c.material.map) c.material.map.dispose(); c.material.dispose(); });
+    panels = [];
+    p.imgs.forEach((name, k) => {
+      const th = seg - gap, start = k * seg + gap / 2;
+      panels.push({ c: start + th / 2, room: t.rooms[k] || ['Exterior', 'Living', 'Bedroom', 'Kitchen', 'Details'][k] || '' });
+      loader.load(A.img(name), tex => {
+        tex.wrapS = THREE.RepeatWrapping; tex.repeat.x = -1; tex.offset.x = 1;
+        if ('encoding' in tex) tex.encoding = THREE.sRGBEncoding;
+        const H = Math.min(R * th / (tex.image.width / tex.image.height), 8.6);
+        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 48, 1, true, start, th), new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, transparent: true, opacity: 0 }));
+        mesh.position.y = .3; mesh.userData.born = performance.now(); group.add(mesh);
+        $('#load').style.opacity = 0; setTimeout(() => $('#load').style.display = 'none', 500);
+        animate(700);
+      });
+    });
+    yaw = panels[0].c; pitch = 0; target = 68; fov = 90; animate(900);
+    $('#hint').style.opacity = 1;
+  }
+  let down = null;
+  view.addEventListener('pointerdown', e => { if (mode !== '3d' || e.target.closest('button')) return; down = { x: e.clientX, y: e.clientY, yaw, pitch, id: e.pointerId }; view.classList.add('drag'); view.setPointerCapture(e.pointerId); $('#hint').style.opacity = 0; });
+  view.addEventListener('pointermove', e => {
+    if (!down) return;
+    const s = fov / view.clientHeight * Math.PI / 180;
+    yaw = down.yaw + (e.clientX - down.x) * s;           // loops endlessly around the room
+    pitch = clamp(down.pitch + (e.clientY - down.y) * s, -.42, .42);
+    draw();
+  });
+  const up = () => { down = null; view.classList.remove('drag'); };
+  view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+  addEventListener('keydown', e => { if (mode !== '3d' || !view.matches(':hover')) return; if (e.key === 'ArrowLeft') { yaw += .2; draw(); } if (e.key === 'ArrowRight') { yaw -= .2; draw(); } });
+  $('#zin').onclick = () => { target = clamp(target - 10, 38, 90); animate(500); };
+  $('#zout').onclick = () => { target = clamp(target + 10, 38, 90); animate(500); };
+  addEventListener('resize', size); size();
+  load(0);
+  return { load, draw };
+}
+V = init();
+A.watchReveal();
+}
+</script>
+</body>
+</html>

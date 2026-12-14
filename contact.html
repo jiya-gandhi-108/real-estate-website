@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact · AARNA Estates</title>
+<meta name="claude:search" content="Contact page of a sample real estate agency: pick the kind of home from photo tiles, choose country and state, budget and display currency, leave details, and book a call slot shown in your own time zone. Live office clocks, trust points and a private collection of homes shown on request, in beige and chocolate brown.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-solid="1">
+<style>
+.ch{padding:130px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.ch h1{font-size:clamp(44px,5.6vw,84px)}
+.cg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;padding-bottom:90px;align-items:start}
+.formc{background:var(--card);border-radius:30px;padding:clamp(22px,3vw,38px);box-shadow:0 10px 40px rgba(74,44,30,.08)}
+.step{padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.step:last-of-type{border:0;margin-bottom:10px}
+.step h3{font-size:26px;margin-bottom:14px}
+.about{display:none;align-items:center;gap:12px;margin-bottom:22px;background:var(--bg2);border-radius:16px;padding:8px 14px 8px 8px;font-size:14.5px}
+.about.on{display:flex}
+.about img{width:54px;height:42px;border-radius:10px;object-fit:cover}
+.about button{margin-left:auto;border:0;background:none;color:var(--mute);font-size:18px}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.tile{position:relative;aspect-ratio:3/4;border:0;padding:0;border-radius:16px;overflow:hidden;color:#fff;text-align:left;transition:transform .4s var(--ease),box-shadow .4s}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.tile:hover img{transform:scale(1.08)}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,26,18,.82),transparent 60%)}
+.tile span{position:absolute;z-index:2;left:10px;bottom:9px;font-size:13.5px;font-weight:500;line-height:1.2}
+.tile[aria-pressed=true]{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--choc);transform:translateY(-3px)}
+.tile[aria-pressed=true]::before{content:'✓';position:absolute;z-index:3;right:8px;top:8px;width:24px;height:24px;border-radius:8px;background:var(--choc);display:grid;place-items:center;font-size:13px}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.flds.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fld{position:relative}
+.fld label{position:absolute;left:16px;top:9px;font-size:12px;color:var(--mute);pointer-events:none}
+.fld input,.fld select{width:100%;height:60px;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:22px 16px 6px;font-size:16px;color:var(--ink);outline:none;appearance:none;-webkit-appearance:none;transition:border-color .3s,background .3s}
+.fld select{padding-right:36px;cursor:pointer}
+.fld.sel::after{content:'';position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:1.5px solid var(--car);border-bottom:1.5px solid var(--car);transform:translateY(-60%) rotate(45deg);pointer-events:none}
+.fld input:focus,.fld select:focus{border-color:var(--car);background:#fff}
+.fld input.bad{border-color:#b5523b}
+.seg{display:flex;gap:4px;background:var(--bg2);border-radius:14px;padding:4px;margin-top:12px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:11px;font-size:14.5px;color:var(--choc)}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 2px 8px rgba(74,44,30,.12);font-weight:500}
+@media(max-width:600px){.flds,.flds.three{grid-template-columns:1fr}}
+.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.day{flex:none;width:66px;padding:9px 0;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--mute);text-align:center;font-size:12px;line-height:1.2;transition:.3s}
+.day b{display:block;font-family:var(--serif);font-size:24px;font-weight:500;color:var(--choc)}
+.day[aria-pressed=true]{background:var(--choc);border-color:var(--choc);color:#e9d9c4}
+.day[aria-pressed=true] b{color:#fff}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;margin-top:8px}
+.time{border:1px solid var(--line);background:var(--bg);border-radius:12px;height:44px;font-size:14px;color:var(--choc);transition:.3s}
+.time[aria-pressed=true]{background:var(--choc);color:#fff;border-color:var(--choc)}
+.time:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.tz{font-size:12.5px;color:var(--mute);margin-top:10px}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.send p{font-size:13px;color:var(--mute);max-width:40ch}
+.done{display:none;text-align:left}
+.done.on{display:block;animation:pagein .6s var(--ease)}
+.done .ref{font-size:14px;color:var(--car);font-weight:500}
+.done h2{margin:8px 0 14px}
+.tl{margin:24px 0;display:grid}
+.tl div{display:grid;grid-template-columns:24px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl i{width:12px;height:12px;border-radius:50%;border:2px solid var(--car);margin-top:7px}
+.tl div:first-child i{background:var(--car)}
+.tl b{display:block;font-weight:500;color:var(--choc)}
+.tl span{font-size:14.5px;color:#5d4a3d}
+.aside{position:sticky;top:100px;display:grid;gap:14px}
+.box{background:var(--card);border-radius:28px;padding:24px}
+.off{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.off:last-child{border:0}
+.off b{font-family:var(--serif);font-weight:500;font-size:24px;color:var(--choc);line-height:1.1}
+.off .clk{font-variant-numeric:tabular-nums;font-size:18px;text-align:right;color:var(--choc)}
+.off small{font-size:13px;color:var(--mute)}
+.off .st{text-align:right;font-size:12.5px;color:var(--mute)}
+.off .st.open{color:var(--ok)}
+.off .st::before{content:'●';margin-right:5px;font-size:9px;vertical-align:2px}
+.trust{display:grid;gap:10px;font-size:14.5px;color:#5d4a3d}
+.trust span::before{content:'✓';color:var(--car);font-weight:600;margin-right:9px}
+.img{border-radius:28px;overflow:hidden;height:240px}
+.img img{width:100%;height:100%;object-fit:cover}
+@media(max-width:980px){.ch,.cg{grid-template-columns:1fr}.aside{position:static}}
+.priv{padding:20px 0 120px}
+.priv .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
+.pg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:260px;gap:14px}
+.pc{position:relative;border-radius:26px;overflow:hidden;color:#fff;display:flex;align-items:end;padding:22px}
+.pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.pc:hover img{transform:scale(1.06)}
+.pc::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,26,18,.85),transparent 55%)}
+.pc span{position:relative;z-index:2}
+.pc b{display:block;font-family:var(--serif);font-size:28px;font-weight:500;line-height:1.05}
+.pc small{color:#eadbc6;font-size:14px}
+.pc:nth-child(1){grid-column:span 7;grid-row:span 2}.pc:nth-child(2){grid-column:span 5}.pc:nth-child(3){grid-column:span 5}
+.pc:nth-child(4){grid-column:span 4}.pc:nth-child(5){grid-column:span 4}.pc:nth-child(6){grid-column:span 4}
+@media(max-width:800px){.pg{grid-template-columns:1fr;grid-auto-rows:240px}.pc:nth-child(n){grid-column:auto;grid-row:auto}}
+</style>
+<div class="wrap ch"><h1 data-split>Let’s find your <em>next home</em></h1><p class="lead reveal">Tell us a little, choose when you’d like to talk, and a named advisor who knows that market will call you — usually within two working hours.</p></div>
+<div class="wrap cg">
+  <div class="formc">
+    <form id="brief" novalidate>
+      <div class="about" id="about"></div>
+      <div class="step"><h3>What are you looking for?</h3><div class="tiles" id="tiles"></div></div>
+      <div class="step"><h3>Where, and around how much?</h3>
+        <div class="flds">
+          <div class="fld sel"><label for="cc">Country</label><select id="cc"></select></div>
+          <div class="fld sel"><label for="cs">State or city</label><select id="cs"></select></div>
+          <div class="fld sel"><label for="cb">Budget</label><select id="cb"></select></div>
+          <div class="fld sel"><label for="ccur">Show prices in</label><select id="ccur" data-cursel></select></div>
+        </div></div>
+      <div class="step"><h3>How can we reach you?</h3>
+        <div class="flds three">
+          <div class="fld"><label for="nm">Full name</label><input id="nm" autocomplete="name"></div>
+          <div class="fld"><label for="ph">Phone (with country code)</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel"></div>
+          <div class="fld"><label for="em">Email</label><input id="em" type="email" autocomplete="email"></div>
+        </div>
+        <div class="seg" id="how" role="group" aria-label="Preferred contact"><button type="button" aria-pressed="true">Call me</button><button type="button" aria-pressed="false">WhatsApp</button><button type="button" aria-pressed="false">Email</button></div></div>
+      <div class="step"><h3>When suits you?</h3><div class="days" id="days"></div><div class="times" id="times"></div><p class="tz" id="tz"></p></div>
+      <div class="send"><button class="btn arrow" type="submit">Send to an advisor</button><p>Your details go only to your advisor — never to developers, and no calls about things you didn’t ask for.</p></div>
+    </form>
+    <div class="done" id="done" role="status"></div>
+  </div>
+  <aside class="aside">
+    <div class="img"><img src="img/worli-3.jpg" alt=""></div>
+    <div class="box" id="offices"></div>
+    <div class="box trust"><span>Registered with each state RERA we operate in</span><span>Registration and title references on every listing</span><span>No fees charged to buyers in India</span><span>One named advisor from first call to keys</span>
+      <p style="margin-top:8px;font-size:14px;line-height:1.8">+91 22 4000 2600 · Mumbai<br>+971 4 400 2600 · Dubai<br>hello@aarna.estate</p>
+      <p class="sample">Sample agency details for demonstration.</p></div>
+  </aside>
+</div>
+<section class="priv"><div class="wrap">
+  <div class="hd"><h2 data-split>The private <em>collection</em></h2><p class="lead" style="max-width:44ch">Some owners prefer not to list publicly. These homes are shown only to registered buyers — ask your advisor for details.</p></div>
+  <div class="pg" id="pg"></div>
+</div></section>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+A.header('Contact'); A.footer();
+const TILES = [['Flat', '2–3 BHK flat', 'ind-1'], ['Villa', 'Villa', 'palm-3'], ['Bungalow', 'Bungalow', 'wf-1'], ['Penthouse', 'Penthouse', 'worli-1'], ['House', 'House or cottage', 'shim-1'], ['', 'Not sure yet', 'cand-1']];
+let type = 'Villa';
+$('#tiles').innerHTML = TILES.map(([v, l, im]) => `<button type="button" class="tile" data-v="${v}" aria-pressed="${v === type}"><img src="${A.img(im)}" alt=""><span>${l}</span></button>`).join('');
+$('#tiles').onclick = e => { const b = e.target.closest('.tile'); if (!b) return; type = b.dataset.v; document.querySelectorAll('.tile').forEach(t => t.setAttribute('aria-pressed', t === b)); };
+$('#cc').innerHTML = MARKETS.map(m => `<option>${m.country}</option>`).join('') + '<option value="">Open to suggestions</option>';
+function states() { const m = MARKETS.find(x => x.country === $('#cc').value); $('#cs').innerHTML = m ? m.regions.flatMap(r => m.country === 'India' ? [r.name + (r.cities.length > 1 ? ' — ' + r.cities.join(', ') : ' — ' + r.cities[0])] : r.cities).map(x => `<option>${A.esc(x)}</option>`).join('') : '<option>Anywhere you’d suggest</option>'; $('#cs').disabled = !m; }
+$('#cc').onchange = states; states();
+function budgets() { const c = A.curSel(), steps = [1e7, 2e7, 5e7, 1e8, 2e8, 4e8], prev = $('#cb').selectedIndex; $('#cb').innerHTML = steps.map(v => `<option value="${v}">Around ${A.fmt(v / RATES[c], c)}</option>`).join('') + '<option value="0">Flexible</option>'; $('#cb').selectedIndex = prev < 0 ? 2 : prev; }
+$('#ccur').innerHTML = Object.keys(RATES).map(c => `<option ${c === A.curSel() ? 'selected' : ''}>${c}</option>`).join('');
+$('#ccur').onchange = e => A.setCur(e.target.value);
+budgets(); document.addEventListener('curchange', budgets);
+$('#how').onclick = e => { const b = e.target.closest('button'); if (b) $('#how').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+/* prefill from a property */
+const enq = A.store.get('enquiry', null);
+if (enq && A.byId(enq.id)) {
+  const p = A.byId(enq.id);
+  $('#about').innerHTML = `<img src="${A.img(p.imgs[0])}" alt=""><span>About <b>${A.esc(p.name)}</b>, ${A.esc(p.city)}</span><button type="button" aria-label="Remove">×</button>`;
+  $('#about').classList.add('on');
+  $('#about button').onclick = () => { $('#about').classList.remove('on'); A.store.set('enquiry', null); };
+  type = p.type; document.querySelectorAll('.tile').forEach(t => t.setAttribute('aria-pressed', t.dataset.v === type));
+  $('#cc').value = p.country; states();
+  [...$('#cs').options].forEach((o, i) => { if (o.text.startsWith(p.region) || o.text === p.city) $('#cs').selectedIndex = i; });
+  let bi = 0; [...$('#cb').options].forEach((o, i) => { if (+o.value && +o.value <= A.inr(p) * 1.3) bi = i; }); $('#cb').selectedIndex = bi;
+}
+/* call slots in IST shown in the visitor's zone */
+const userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'your time zone';
+const isIST = /Kolkata|Calcutta/.test(userTZ);
+$('#tz').textContent = 'Times in your time zone' + (isIST ? '' : ' (' + userTZ + ')') + '. Advisors are available 10:00–19:00 IST, Monday to Saturday.';
+const SLOTS = [10, 11, 12.5, 14, 15.5, 17, 18.5];
+let selDay = 0, selTime = null, DAYS = [];
+const ist = (k, h) => { const n = new Date(), i = new Date(n.getTime() + (n.getTimezoneOffset() + 330) * 60000); return new Date(Date.UTC(i.getFullYear(), i.getMonth(), i.getDate() + k, Math.floor(h) - 5, (h % 1) * 60 - 30)); };
+function days() {
+  let k = 0; DAYS = []; while (DAYS.length < 10) { if (ist(k, 12).getUTCDay() !== 0) DAYS.push(k); k++; }
+  if (ist(DAYS[0], SLOTS[SLOTS.length - 1]).getTime() < Date.now() + 45 * 60000) selDay = 1;
+  $('#days').innerHTML = DAYS.map((k, i) => { const d = ist(k, 12); return `<button type="button" class="day" aria-pressed="${i === selDay}" data-i="${i}">${d.toLocaleDateString(undefined, { weekday: 'short' })}<b>${d.getUTCDate()}</b>${d.toLocaleDateString(undefined, { month: 'short' })}</button>`; }).join('');
+  times();
+}
+function times() {
+  const now = Date.now() + 45 * 60000, k = DAYS[selDay];
+  $('#times').innerHTML = SLOTS.map(h => { const d = ist(k, h); return `<button type="button" class="time" data-t="${d.getTime()}" ${d.getTime() < now ? 'disabled' : ''} aria-pressed="${selTime === d.getTime()}">${d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</button>`; }).join('');
+}
+$('#days').onclick = e => { const b = e.target.closest('.day'); if (!b) return; selDay = +b.dataset.i; selTime = null; document.querySelectorAll('.day').forEach(x => x.setAttribute('aria-pressed', x === b)); times(); };
+$('#times').onclick = e => { const b = e.target.closest('.time'); if (!b || b.disabled) return; selTime = +b.dataset.t; document.querySelectorAll('.time').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+days();
+/* offices */
+const OFF = [['Mumbai', 'Asia/Kolkata', 'Worli · head office'], ['Gurugram', 'Asia/Kolkata', 'Golf Course Road'], ['Bengaluru', 'Asia/Kolkata', 'Indiranagar'], ['Dubai', 'Asia/Dubai', 'DIFC · Gulf desk'], ['London', 'Europe/London', 'Mayfair · partner office']];
+function clocks() {
+  $('#offices').innerHTML = OFF.map(([c, tz, a]) => {
+    const n = new Date(), t = n.toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit' });
+    const h = +n.toLocaleString('en-GB', { timeZone: tz, hour: '2-digit', hour12: false }), wd = n.toLocaleDateString('en-GB', { timeZone: tz, weekday: 'short' });
+    const open = h >= 10 && h < 19 && wd !== 'Sun';
+    return `<div class="off"><b>${c}</b><span class="clk">${t}</span><small>${a}</small><span class="st ${open ? 'open' : ''}">${open ? 'Open now' : 'Opens at 10:00'}</span></div>`;
+  }).join('');
+}
+clocks(); setInterval(clocks, 20000);
+/* private collection */
+const PRIV = [['priv-1', 'Timber courtyard house', 'Bengaluru · 5 BHK'], ['priv-2', 'Glass hillside residence', 'Gurugram · 6 BHK'], ['priv-3', 'Brick modern villa', 'Pune · 4 BHK'], ['priv-4', 'White beach house', 'North Goa · 4 BHK'], ['priv-5', 'Minimal garden home', 'Dubai Hills · 5 bed'], ['priv-6', 'Night-lit black house', 'London · 5 bed']];
+$('#pg').innerHTML = PRIV.map(([im, n, l]) => `<div class="pc reveal"><img src="${A.img(im)}" alt="${n}" loading="lazy"><span><b>${n}</b><small>${l} · Price on request</small></span></div>`).join('');
+const advisor = place => /Dubai|Palm/.test(place) ? 'Zara Al Mansoori' : /London/.test(place) ? 'Oliver Hart' : /Goa|Bali|Indonesia/.test(place) ? 'Kiara D’Souza' : /Karnataka|Bengaluru|Maharashtra.*Pune/.test(place) ? 'Ananya Rao' : /Haryana|Himachal/.test(place) ? 'Arjun Malhotra' : 'Meher Kapoor';
+$('#brief').onsubmit = e => {
+  e.preventDefault();
+  const nm = $('#nm'), ph = $('#ph'), em = $('#em'); let ok = true;
+  [nm, ph, em].forEach(x => x.classList.remove('bad'));
+  if (nm.value.trim().length < 2) { nm.classList.add('bad'); ok = false; }
+  const phOk = /^[+\d][\d\s-]{6,}$/.test(ph.value.trim()), emOk = /^\S+@\S+\.\S+$/.test(em.value.trim());
+  if (!phOk && !emOk) { ph.classList.add('bad'); em.classList.add('bad'); ok = false; }
+  if (!ok) { A.toast('Please add your name and a phone number or email'); return; }
+  if (!selTime) { A.toast('Pick a time that suits you'); $('#times').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  const place = $('#cs').value + ', ' + ($('#cc').value || ''), adv = advisor(place), when = new Date(selTime);
+  const how = [...$('#how').querySelectorAll('button')].find(b => b.getAttribute('aria-pressed') === 'true').textContent;
+  const ref = 'AAR-' + String(when.getUTCMonth() + 1).padStart(2, '0') + String(when.getUTCDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  const t = TILES.find(x => x[0] === type)[1].toLowerCase();
+  $('#brief').style.display = 'none';
+  $('#done').innerHTML = `<span class="ref">Reference ${ref}</span><h2>Thank you, <em>${A.esc(nm.value.trim().split(' ')[0])}</em>.</h2>
+    <p class="lead">You’re looking for a ${A.esc(t)} in ${A.esc($('#cs').value)}, ${A.esc($('#cb').selectedOptions[0].text.toLowerCase())}. <b style="color:var(--choc);font-weight:500">${adv}</b> will be your advisor.</p>
+    <div class="tl"><div><i></i><p><b>Brief received</b><span>Just now — ${adv.split(' ')[0]} has it.</span></p></div>
+      <div><i></i><p><b>${A.esc(how)} · ${when.toLocaleString(undefined, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' })}</b><span>A short conversation about what matters to you.</span></p></div>
+      <div><i></i><p><b>Your shortlist</b><span>Within 48 hours — including homes from our private collection.</span></p></div>
+      <div><i></i><p><b>Viewings</b><span>In person, or a live video walkthrough if you’re abroad.</span></p></div></div>
+    <a class="btn ghost arrow" href="properties.html">Browse homes meanwhile</a>
+    <p class="sample" style="margin-top:16px">Demo only: this sample site has no server, so nothing was sent. Connect a CRM or email service to receive enquiries.</p>`;
+  $('#done').classList.add('on'); A.store.set('enquiry', null);
+  scrollTo({ top: $('.formc').getBoundingClientRect().top + scrollY - 100, behavior: 'smooth' });
+};
+A.watchReveal();
+}
+</script>
+</body>
+</html>

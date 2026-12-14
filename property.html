@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Property · AARNA Estates</title>
+<meta name="claude:search" content="Property detail page of a sample real estate agency: rounded photo gallery with lightbox, key facts, features, construction progress, nearby places with travel times, an interactive home-loan and buying-cost calculator, a named advisor and similar homes, in warm beige and chocolate brown.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-solid="1">
+<style>
+.gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:min(76svh,720px);margin-top:96px}
+.gal button{position:relative;padding:0;border:0;border-radius:24px;overflow:hidden;background:var(--sand)}
+.gal button:first-child{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.gal button:hover img{transform:scale(1.05)}
+.gal .all{position:absolute;right:14px;bottom:14px;background:rgba(255,252,247,.94);color:var(--choc);border-radius:12px;padding:10px 16px;font-size:14px;font-weight:500}
+@media(max-width:760px){.gal{grid-template-columns:1fr;grid-template-rows:auto;height:auto}.gal button{height:300px}.gal button:not(:first-child){display:none}}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding:36px 0 24px}
+.head h1{font-size:clamp(40px,5vw,76px)}
+.head .loc{color:var(--mute);font-size:16px;margin-top:8px}
+.head .pr{text-align:right}
+.head .pr b{display:block;font-family:var(--serif);font-size:clamp(34px,3.6vw,52px);font-weight:600;color:var(--choc);line-height:1}
+.head .pr small{color:var(--mute);font-size:14px}
+@media(max-width:760px){.head{grid-template-columns:1fr}.head .pr{text-align:left}}
+.tabs{position:sticky;top:80px;z-index:10;background:rgba(247,242,234,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:16px 0;font-size:14.5px;text-decoration:none;color:var(--mute);border-bottom:2px solid transparent;transition:.3s}
+.tabs a.on{color:var(--choc);border-color:var(--choc)}
+.det{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:56px;padding:50px 0 80px}
+.blk{padding:0 0 56px;margin-bottom:56px;border-bottom:1px solid var(--line)}
+.blk:last-child{border:0}
+.blk h2{font-size:clamp(32px,3.2vw,46px);margin-bottom:20px}
+.about{font-size:19px;color:#4d3a2e;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.facts div{background:var(--card);border-radius:18px;padding:18px 20px;display:flex;gap:14px;align-items:center}
+.facts svg{width:28px;height:28px;color:var(--car);flex:none}
+.facts small{display:block;font-size:12.5px;color:var(--mute)}
+.facts b{font-weight:500;color:var(--choc);font-size:16px}
+@media(max-width:700px){.facts{grid-template-columns:1fr 1fr}}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.strip button{flex:none;width:min(380px,78vw);aspect-ratio:4/3;scroll-snap-align:start;border:0;padding:0;border-radius:20px;overflow:hidden;position:relative}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.strip button:hover img{transform:scale(1.06)}
+.strip span{position:absolute;left:14px;bottom:12px;color:#fff;font-size:14px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.sn{display:flex;gap:8px;margin-top:12px}
+.sn button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--choc)}
+.ftrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 24px}
+.ftrs span{padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.ftrs span::before{content:'✓';color:var(--car);font-weight:600;margin-right:10px}
+.uc{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;background:var(--card);border-radius:24px;padding:14px}
+.uc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.uc .pb{height:8px;border-radius:8px;background:var(--bg2);overflow:hidden;margin:14px 0 8px}
+.uc .pb i{display:block;height:100%;background:var(--car);border-radius:8px;width:0;transition:width 1.6s var(--ease)}
+.uc ul{list-style:none;padding:0;margin:16px 0;font-size:14.5px}
+.uc li{padding:6px 0;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.uc{grid-template-columns:1fr}}
+.near{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
+.near img{width:100%;height:100%;min-height:280px;object-fit:cover;border-radius:22px}
+.near ol{list-style:none;margin:0;padding:0;position:relative}
+.near ol::before{content:'';position:absolute;left:7px;top:14px;bottom:14px;width:1px;background:var(--sand)}
+.near li{position:relative;display:flex;justify-content:space-between;gap:14px;padding:16px 0 16px 32px;font-size:15.5px;border-bottom:1px solid var(--line)}
+.near li::before{content:'';position:absolute;left:0;top:21px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--car)}
+.near li b{font-weight:500;color:var(--choc);white-space:nowrap}
+@media(max-width:700px){.near{grid-template-columns:1fr}}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.calc label{display:flex;justify-content:space-between;font-size:14.5px;margin:16px 0 6px;color:#5d4a3d}
+.calc label b{color:var(--choc);font-weight:500}
+.calc input[type=range]{width:100%;accent-color:var(--choc)}
+.out{background:var(--choc);color:#f3e7d7;border-radius:22px;padding:26px}
+.out big{display:block;font-family:var(--serif);font-size:48px;color:#fff;line-height:1.05;margin:4px 0 16px}
+.out .r{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid rgba(255,255,255,.14);font-size:14.5px}
+.out .r b{color:#fff;font-weight:500}
+@media(max-width:700px){.calc{grid-template-columns:1fr}}
+.side{position:sticky;top:150px;align-self:start;display:grid;gap:14px}
+.box{background:var(--card);border-radius:24px;padding:24px;box-shadow:0 6px 24px rgba(74,44,30,.07)}
+.adv{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.adv .av{width:58px;height:58px;border-radius:18px;background:var(--choc);display:grid;place-items:center;font-family:var(--serif);font-size:24px;color:#f3e2cd}
+.adv b{display:block;font-weight:500;color:var(--choc);font-size:17px}
+.adv small{color:var(--mute);font-size:13.5px}
+.box .btn{width:100%;margin-top:8px}
+.box .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.box .row2 .btn{padding:0 10px;font-size:14px}
+.sim{padding:20px 0 110px}
+@media(max-width:980px){.det{grid-template-columns:1fr}.side{position:static}}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(43,26,18,.94);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:90vw;max-height:82svh;object-fit:contain;border-radius:18px}
+.lb button{position:absolute;width:54px;height:54px;border-radius:16px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:20px}
+.lb .p{left:20px;top:50%}.lb .n{right:20px;top:50%}.lb .c{right:20px;top:20px}
+.lb span{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:14px;color:#e8d8c3}
+</style>
+<div class="wrap" id="top"></div>
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+<div class="wrap det" id="det"></div>
+<section class="sim"><div class="wrap"><h2 style="margin-bottom:34px">Similar <em>by feel</em></h2><div class="grid" id="sim"></div></div></section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><img alt=""><button class="p" aria-label="Previous photo">←</button><button class="n" aria-label="Next photo">→</button><button class="c" aria-label="Close">×</button><span></span></div>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+A.header('Properties'); A.footer();
+const ROOM = ['Exterior', 'Living', 'Bedroom', 'Kitchen & dining', 'Bath & details'];
+const COST = { India: [['Stamp duty & registration', .07]], UAE: [['DLD transfer fee', .04], ['Agency & trustee fees', .022]], 'United Kingdom': [['Stamp duty (incl. overseas surcharge)', .12]], Indonesia: [['Notary & lease registration', .05]] };
+const RATE = { India: 8.5, UAE: 4.75, 'United Kingdom': 4.6, Indonesia: 7.5 };
+const ic = {
+  bed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>',
+  bath: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V5a2 2 0 0 1 4 0"/></svg>',
+  area: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h5V4M20 15h-5v5"/></svg>',
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m3 11 9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/></svg>',
+  key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="14" r="4"/><path d="m11 11 8-8M16 6l2 2M14 8l2 2"/></svg>',
+  doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>'
+};
+let P;
+function render() {
+  P = A.byId(location.hash.slice(1)) || PROPS[0];
+  document.title = P.name + ' · AARNA Estates';
+  const pr = A.price(P), on = A.short().includes(P.id), cur = A.curSel();
+  const ppsf = SYMBOL[cur] + Math.round(A.inr(P) / P.area / RATES[cur]).toLocaleString('en-IN');
+  $('#top').innerHTML = `<div class="gal">${P.imgs.slice(0, 3).map((n, i) => `<button data-lb="${i}" aria-label="Open photo ${i + 1}"><img src="${A.img(n)}" alt="${A.esc(P.name)} photo ${i + 1}">${i === 2 || (i === 0 && P.imgs.length < 3) ? `<span class="all">View all ${P.imgs.length} photos</span>` : ''}</button>`).join('')}</div>
+    <div class="head"><div><h1 data-split>${A.esc(P.name)}</h1><div class="loc">${A.esc(P.locality)}, ${A.esc(P.city)} · ${A.esc(P.region)}${P.country !== 'India' ? ', ' + A.esc(P.country) : ''}</div></div>
+    <div class="pr"><b>${pr.main}</b><small>${pr.orig ? pr.orig + ' · ' : ''}${ppsf} per sq ft</small></div></div>`;
+  const T = [['overview', 'Overview'], ['photos', 'Photos'], ['features', 'Features'], ...(P.build ? [['progress', 'Construction']] : []), ['location', 'Location'], ['costs', 'Price & loan']];
+  $('#tabs').innerHTML = T.map(([id, l], i) => `<a href="#${P.id}" data-to="${id}" class="${i ? '' : 'on'}">${l}</a>`).join('');
+  const near = NEAR[P.id] || [];
+  $('#det').innerHTML = `<div>
+    <section class="blk" id="overview"><p class="about reveal">${A.esc(P.desc)}</p>
+      <div class="facts reveal">
+        <div>${ic.bed}<span><small>Configuration</small><b>${A.bhkL(P)}</b></span></div>
+        <div>${ic.bath}<span><small>Bathrooms</small><b>${P.baths}</b></span></div>
+        <div>${ic.area}<span><small>Built-up area</small><b>${P.area.toLocaleString('en-IN')} sq ft</b></span></div>
+        <div>${ic.home}<span><small>Type · levels</small><b>${A.esc(P.type)} · ${A.esc(P.floor)}</b></span></div>
+        <div>${ic.key}<span><small>Possession</small><b>${A.esc(P.possession)}</b></span></div>
+        <div>${ic.doc}<span><small>Registration</small><b style="font-size:13.5px;word-break:break-word">${A.esc(P.rera)}</b></span></div>
+      </div></section>
+    <section class="blk" id="photos"><h2>Inside <em>and out</em></h2><div class="strip" id="strip">${P.imgs.map((n, i) => `<button data-lb="${i}"><img src="${A.img(n)}" alt="" loading="lazy"><span>${ROOM[i] || 'Photo ' + (i + 1)}</span></button>`).join('')}</div>
+      <div class="sn"><button id="sl" aria-label="Previous photos">←</button><button id="sr" aria-label="Next photos">→</button></div></section>
+    <section class="blk" id="features"><h2>What’s <em>included</em></h2><div class="ftrs reveal">${P.features.concat([P.style + ' architecture', P.status]).map(f => `<span>${A.esc(f)}</span>`).join('')}</div></section>
+    ${P.build ? `<section class="blk" id="progress"><h2>Where construction <em>stands</em></h2><div class="uc reveal"><img src="img/build-3.jpg" alt="Construction site"><div style="padding:10px">
+      <div style="display:flex;justify-content:space-between;font-size:15px"><span>${P.progress}% complete</span><span>Possession ${A.esc(P.possession)}</span></div><div class="pb"><i data-w="${P.progress}"></i></div>
+      <ul><li><span>Booking amount</span><b>10%</b></li><li><span>During construction</span><b>50%</b></li><li><span>On possession</span><b>40%</b></li></ul>
+      <a class="btn ghost arrow" href="tours.html">Stage-by-stage photos</a><p class="sample" style="margin-top:10px">Sample payment plan; stage photos are representative.</p></div></div></section>` : ''}
+    <section class="blk" id="location"><h2>Around <em>${A.esc(P.locality)}</em></h2><div class="near reveal"><ol>${near.map(([n, t]) => `<li><span>${A.esc(n)}</span><b>${A.esc(t)}</b></li>`).join('')}</ol><img src="${A.img(P.imgs[P.imgs.length - 1])}" alt="" loading="lazy"></div><p class="sample" style="margin-top:12px">Approximate drive or walk times at off-peak hours.</p></section>
+    <section class="blk" id="costs"><h2>Price <em>& loan</em></h2><div class="calc">
+      <div><label for="down">Down payment <b id="downv"></b></label><input type="range" id="down" min="10" max="60" value="25">
+        <label for="rate">Interest rate <b id="ratev"></b></label><input type="range" id="rate" min="3" max="12" step=".05" value="${RATE[P.country]}">
+        <label for="yrs">Tenure <b id="yrsv"></b></label><input type="range" id="yrs" min="5" max="30" value="20">
+        <p class="sample" style="margin-top:16px">Indicative only — your advisor compares lender offers for you.</p></div>
+      <div class="out"><span>Estimated monthly payment</span><big id="emi"></big><div id="costrows"></div></div></div></section>
+  </div>
+  <aside class="side">
+    <div class="box"><div class="adv"><div class="av">${P.agent.split(' ').map(w => w[0]).join('')}</div><div><b>${A.esc(P.agent)}</b><small>Your advisor for this home · usually replies within 2 hours</small></div></div>
+      <a class="btn arrow" id="viewing" href="contact.html">Book a private viewing</a>
+      <div class="row2"><button class="btn ghost" id="save" aria-pressed="${on}">${on ? '♥ Saved' : '♡ Save'}</button><button class="btn ghost" id="copy">Share</button></div></div>
+    <div class="box"><b style="font-weight:500;color:var(--choc)">Why buyers like it</b><div class="ftrs" style="grid-template-columns:1fr;margin-top:8px">${P.features.slice(0, 3).map(f => `<span style="font-size:14.5px">${A.esc(f)}</span>`).join('')}</div></div>
+  </aside>`;
+  $('#sim').innerHTML = A.similar(P, 3).map(x => A.card(x.p, { match: Math.round(60 + 38 * x.s) })).join('');
+  bind(); emi(); A.watchReveal(); scrollTo(0, 0);
+  setTimeout(() => document.querySelectorAll('[data-w]').forEach(i => i.style.width = i.dataset.w + '%'), 400);
+}
+function emi() {
+  const cur = A.curSel(), price = A.inr(P) / RATES[cur];
+  const d = +$('#down').value, r = +$('#rate').value, y = +$('#yrs').value;
+  const L = price * (1 - d / 100), m = r / 1200, n = y * 12, e = L * m * Math.pow(1 + m, n) / (Math.pow(1 + m, n) - 1);
+  const money = v => SYMBOL[cur] + Math.round(v).toLocaleString(cur === 'INR' ? 'en-IN' : 'en-GB');
+  $('#downv').textContent = d + '% · ' + A.fmt(price * d / 100, cur);
+  $('#ratev').textContent = r.toFixed(2) + '%'; $('#yrsv').textContent = y + ' years';
+  $('#emi').textContent = money(e);
+  const costs = (COST[P.country] || []).map(([l, k]) => [l, price * k]);
+  const total = price * d / 100 + costs.reduce((a, c) => a + c[1], 0);
+  $('#costrows').innerHTML = [['Loan amount', L], ...costs, ['Cash needed upfront', total]].map(([l, v]) => `<div class="r"><span>${l}</span><b>${A.fmt(v, cur)}</b></div>`).join('');
+}
+let lbI = 0;
+function lb(i) { lbI = (i + P.imgs.length) % P.imgs.length; const l = $('#lb'); l.querySelector('img').src = A.img(P.imgs[lbI]); l.querySelector('span').textContent = (lbI + 1) + ' / ' + P.imgs.length; l.classList.add('on'); }
+function bind() {
+  document.querySelectorAll('[data-lb]').forEach(b => b.onclick = () => lb(+b.dataset.lb));
+  ['down', 'rate', 'yrs'].forEach(id => $('#' + id).oninput = emi);
+  $('#sl').onclick = () => $('#strip').scrollBy({ left: -400, behavior: 'smooth' });
+  $('#sr').onclick = () => $('#strip').scrollBy({ left: 400, behavior: 'smooth' });
+  $('#save').onclick = () => { const on = A.toggleShort(P.id); $('#save').textContent = on ? '♥ Saved' : '♡ Save'; $('#save').setAttribute('aria-pressed', on); };
+  $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(location.href); A.toast('Link copied — share it with family'); } catch (e) { A.toast('Copy this page’s address to share it'); } };
+  $('#viewing').onclick = () => A.store.set('enquiry', { id: P.id });
+  $('#tabs').onclick = e => { const a = e.target.closest('[data-to]'); if (!a) return; e.preventDefault(); const t = document.getElementById(a.dataset.to); scrollTo({ top: t.getBoundingClientRect().top + scrollY - 140, behavior: 'smooth' }); };
+}
+const spy = () => { let cur = null; document.querySelectorAll('#det .blk').forEach(s => { if (s.getBoundingClientRect().top < 200) cur = s.id; }); document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.to === (cur || 'overview'))); };
+addEventListener('scroll', spy, { passive: true });
+$('#lb .p').onclick = () => lb(lbI - 1); $('#lb .n').onclick = () => lb(lbI + 1);
+$('#lb .c').onclick = () => $('#lb').classList.remove('on');
+addEventListener('keydown', e => { if (!$('#lb').classList.contains('on')) return; if (e.key === 'Escape') $('#lb').classList.remove('on'); if (e.key === 'ArrowLeft') lb(lbI - 1); if (e.key === 'ArrowRight') lb(lbI + 1); });
+addEventListener('hashchange', render);
+document.addEventListener('curchange', render);
+render();
+}
+</script>
+</body>
+</html>
