@@ -64,7 +64,6 @@
     <div class="fsel"><label for="fb">Bedrooms</label><select id="fb"></select></div><span class="fdiv"></span>
     <div class="fsel"><label for="fp">Budget</label><select id="fp"></select></div>
     <button class="more" id="more" aria-expanded="false">More</button>
-    <div class="fsel"><label for="sort">Sort</label><select id="sort"><option value="match">Recommended</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="area">Largest first</option></select></div>
   </div>
   <div class="pop" id="pop" role="dialog" aria-label="More filters">
     <h4>Status</h4><div class="seg" id="pstat"></div>
@@ -88,7 +87,7 @@ const $ = s => document.querySelector(s);
 A.header('Properties'); A.footer();
 const FEATS = ['Private pool', 'Sea view', 'Mountain view', 'Garden', 'Smart home', 'Gated community', 'Near metro', 'Furnished', 'Rental managed', 'Home office', 'Golden Visa eligible', 'Near top schools'];
 const BUD = [[0, 'Any budget'], [2e7, 'Up to ₹2 Cr'], [5e7, 'Up to ₹5 Cr'], [1e8, 'Up to ₹10 Cr'], [2e8, 'Up to ₹20 Cr'], [-2e8, '₹20 Cr and above']];
-const S = { q: '', country: '', region: '', city: '', type: '', bhk: 0, bud: 0, status: '', style: '', feats: new Set(), sort: 'match', shortOnly: false };
+const S = { q: '', country: '', region: '', city: '', type: '', bhk: 0, bud: 0, status: '', style: '', feats: new Set(), shortOnly: false };
 let cmp = A.store.get('cmp', []);
 const hasFeat = (p, f) => f === 'Private pool' ? p.features.some(x => /pool/i.test(x)) : f === 'Sea view' ? p.features.some(x => /sea view|ocean view|beach/i.test(x)) : p.features.includes(f);
 const budLabel = v => { if (!v) return 'Any budget'; const c = A.curSel(); return v > 0 ? 'Up to ' + A.fmt(v / RATES[c], c) : A.fmt(-v / RATES[c], c) + ' and above'; };
@@ -136,9 +135,6 @@ function render() {
   let list, chips = [], relaxed = false;
   if (S.q.trim()) { const r = A.search(S.q, base); list = r.results; chips = r.chips; relaxed = r.relaxed; }
   else list = base.map(p => ({ p, s: 0, pct: null }));
-  if (S.sort === 'pa') list.sort((a, b) => A.inr(a.p) - A.inr(b.p));
-  if (S.sort === 'pd') list.sort((a, b) => A.inr(b.p) - A.inr(a.p));
-  if (S.sort === 'area') list.sort((a, b) => b.p.area - a.p.area);
   $('#ttl').innerHTML = title();
   $('#qline').classList.toggle('on', !!S.q.trim());
   $('#qline').innerHTML = S.q.trim() ? `<b>“${A.esc(S.q)}”</b>${chips.length ? `<span class="u">Understood as ${chips.map(c => `<span>${A.esc(c.replace('Feels like: ', ''))}</span>`).join('')}</span>` : ''}<button id="qclear">Clear search</button>` : '';
@@ -178,7 +174,6 @@ $('#fs').onchange = e => { const [k, v] = e.target.value.split(':'); S.region = 
 $('#ft').onchange = e => { S.type = e.target.value; upd(); };
 $('#fb').onchange = e => { S.bhk = +e.target.value; upd(); };
 $('#fp').onchange = e => { S.bud = +e.target.value; upd(); };
-$('#sort').onchange = e => { S.sort = e.target.value; render(); };
 function placePop() { const b = $('#more').getBoundingClientRect(); const p = $('#pop'); p.style.position = 'fixed'; p.style.top = (b.bottom + 10) + 'px'; p.style.left = Math.max(10, Math.min(b.left, innerWidth - p.offsetWidth - 10)) + 'px'; }
 $('#more').onclick = e => { e.stopPropagation(); const o = $('#pop').classList.toggle('on'); $('#more').setAttribute('aria-expanded', o); if (o) placePop(); };
 $('#pop').addEventListener('click', e => {
@@ -211,7 +206,7 @@ document.addEventListener('curchange', upd);
 document.addEventListener('shortchange', () => { if (S.shortOnly) render(); });
 function applyHandoff() {
   const h = A.takeHandoff(); if (!h) return;
-  if (h.q != null) { S.q = h.q; S.sort = 'match'; }
+  if (h.q != null) S.q = h.q;
   const placeOf = (k, v) => { for (const m of MARKETS) for (const r of m.regions) { if (k === 'region' && r.name === v) return { country: m.country, region: v, city: '' }; if (k === 'city' && r.cities.includes(v)) return { country: m.country, region: r.name, city: v }; } };
   if (h.country) Object.assign(S, { country: h.country, region: '', city: '' });
   if (h.region) Object.assign(S, placeOf('region', h.region) || {});
